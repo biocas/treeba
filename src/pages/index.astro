@@ -30,7 +30,17 @@ export async function getStaticPaths() {
     background-repeat: no-repeat;
     
   }
-  
+  .resourceModalPills:hover {
+    border: 1px solid var(--links-blue);
+  }
+  .buttonPill {
+    border: 2px solid var(--stroke-green);
+    border-radius: 22px;
+    font-size: 0.7rem;
+    color: var(--stroke-green);
+}
+
+ 
   .homeContent {
     display: flex;
     flex-flow: row nowrap;
@@ -56,7 +66,7 @@ export async function getStaticPaths() {
     border-radius: var(--border-radius-base);
     border: 4px solid var(--primary-orange);
     padding: 10px;
-    height: 80%;
+    height: 70%;
   }
   .FeedContentWrapper {
     background-color: var(--transparent-yellow);
@@ -64,11 +74,20 @@ export async function getStaticPaths() {
     border: 4px solid var(--primary-blue);
     padding: 10px;
     flex-grow: 1;
+    max-height: 90vh;
     overflow-y: scroll;
   }
   .resourceTitle {
     font-size: 3rem;
     padding: 0 3rem;
+  }
+  .bodyPageLinks {
+    color: var(--dark-brown);
+    font-size: 1.3rem;
+    padding: 1rem 0;
+  }
+  .bodyPageLinks:hover {
+    color: var(--links-blue);
   }
   @media only screen and (min-width: 768px) {
    .cardWrapper {
@@ -135,66 +154,71 @@ export async function getStaticPaths() {
          <h6 class="resourceTitle noMargin">What has been tended to lately in these woods?</h6>
       <div class="FeedContentWrapper">
 
-<ul class="latestPosts">
-<BlogPost/></ul>
+
+<details name="latestPosts">
+            <summary class="bodyPageLinks">
+              Latest
+            </summary>
+            <form>
+            <BlogPost/>
+            </form>
+          </details>
 <details name="themesDetails">
-            <summary>
+            <summary class="bodyPageLinks">
               Themes
             </summary>
             <form>
-              <ul>
-                {topics.map((topic, index) => {
-                  return (
-                    <li class="listItem"><a href={`/themes/${topic}`}>{topic}</a>
-                    </li>
-                  );
-                })}
-              </ul>
+                 <div class="tagsWrapper">{
+          topics.map((topic) => {
+            return (
+                <a class="noMargin buttonPill moonHover" href={`/themes/${topic}`}>{topic}</a>
+            );
+          })
+        }</div>
+                
             </form>
           </details>
 <details name="tagsDetails">
-            <summary>
+            <summary class="bodyPageLinks">
               Tags
             </summary>
             <form >
-              <ul>
-                {tags.map((tag, index) => {
-                  return (
-                    <li class="listItem"><a href={`/tags/${tag}`}>{tag}</a>
-                    </li>
-                  );
-                })}
-              </ul>
+               <div class="tagsWrapper">{
+          tags.map((tag) => {
+            return (
+                <a class="noMargin buttonPill moonHover" href={`/tags/${tag}`}>{tag}</a>
+            );
+          })
+        }</div>
+              
             </form>
           </details>
           <details name="growthStagesDetails">
-            <summary>
-              Growth Stage
+            <summary class="bodyPageLinks">
+              Growth Stages
             </summary>
             <form >
-              <ul>
-                {growthStages.map((growthStage, index) => {
-                  return (
-                    <li class="listItem"><a href={`/growthStages/${growthStage}`}>{growthStage}</a>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div class="tagsWrapper">{
+          growthStages.map((growthStage) => {
+            return (
+                <a class="noMargin buttonPill moonHover" href={`/growthStages/${growthStage}`}>{growthStage}</a>
+            );
+          })
+        }</div>
             </form>
           </details>
 <details name="formatsDetails">
-            <summary>
-              Format
+            <summary class="bodyPageLinks">
+              Explore by Format
             </summary>
             <form >
-              <ul>
-                {formats.map((format, index) => {
-                  return (
-                    <li class="listItem"><a href={`/formats/${format}`}>{format}</a>
-                    </li>
-                  );
-                })}
-              </ul>
+              <div class="tagsWrapper">{
+          formats.map((format) => {
+            return (
+                <a class="noMargin buttonPill moonHover" href={`/formats/${format}`}>{format}</a>
+            );
+          })
+        }</div>
             </form>
           </details>
 <a href="/forest/" class="moonHover gifBttn"><img src="/images/glitter-07gsflb66h5.gif" alt="forest button"/></a>

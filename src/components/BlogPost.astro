@@ -4,11 +4,21 @@ const posts = await getCollection('blog');
 const publishedPosts = posts.filter((post) => !post.data.draft);
 const sortedPosts = publishedPosts.sort((a, b) => Date.parse(b.data.lastUpdated.toDateString()) - Date.parse(a.data.lastUpdated.toDateString()));
 const { frontmatter } = Astro.props;
+//title, lastupdated date & creation date? Or just one of them, growth stage, format, maybe description? 
 ---
+
   {sortedPosts.map(post => (
-    <li>
-      <a href={`/blog/${post.id}/`} class="postTitle">
-        {post.data.title}
+    <div class="postCardDetails">
+      <a href={`/blog/${post.id}/`}>
+      <h2 class="">{post.data.title}</h2>
+        {(post.data.format ||post.data.growthStage) && <div class=""><p>{post.data.format}</p>
+          <p>{post.data.growthStage}</p></div>}
+          {post.data.description && <p class="">{post.data.description}</p>}
       </a>
-    </li>
-  ))}
+    </div>
+  ))} 
+<style>
+  .postCardDetail p {
+    color: black; 
+  }
+  </style>

@@ -205,11 +205,13 @@ a:hover {
 }
 
 /* Wrappers */
+
 .tagsWrapper {
   display: flex;
   flex-flow: row wrap;
   gap: 0.5rem;
 }
+
 .filters {
   position: absolute;
   z-index: 99;
@@ -399,7 +401,10 @@ a:hover {
 /* Buttons */
 .gifBttn {
   display: flex;
+  margin-top: 1rem;
+  justify-content: center;
 }
+
 .buttonPill {
   text-decoration: none;
   padding: 10px 14px;
@@ -478,12 +483,14 @@ a:hover {
   .container {
     margin: 0;
   }
+
   /* Wrappers */
   .filters {
-  gap: 1rem;
-  width: 90%;
-}
-/* Headings */
+    gap: 1rem;
+    width: 90%;
+  }
+
+  /* Headings */
   .introHome {
     background-color: var(--transparent-brown);
     border-radius: var(--border-radius-base);
