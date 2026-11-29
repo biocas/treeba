@@ -514,7 +514,9 @@ a:hover {
     margin-top: 55vh;
     padding: 0 2rem;
   }
-
+.spacer {
+    height: 5vh;
+}
   .wackyTitle {
     font-size: 2.2rem;
     padding: 1.5rem;
