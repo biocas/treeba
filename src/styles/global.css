@@ -112,7 +112,11 @@ body {
   text-align: center;
   word-spacing: 0.3rem;
 }
-
+.resourceTextOnly {
+    font-family: var(--text-font);
+    color:white;
+    font-weight: 400;
+}
 .whiteAndStroke {
   color: white;
   -webkit-text-stroke-width: 2px;
@@ -458,7 +462,6 @@ a:hover {
   .dark .nav-links a {
     color: #fff;
   }*/
-
 /* Extra small devices (phones, 600px and down) */
 @media only screen and (max-width: 767px) {
 

@@ -8,17 +8,29 @@ const { frontmatter } = Astro.props;
 ---
 
   {sortedPosts.map(post => (
-    <div class="postCardDetails">
+    <div class="postDetails">
       <a href={`/blog/${post.id}/`}>
-      <h2 class="">{post.data.title}</h2>
-        {(post.data.format ||post.data.growthStage) && <div class=""><p>{post.data.format}</p>
+      <h2 class="moonHover resourceTextOnly noMargin">{post.data.title}</h2>
+      <div class="postmeta moonHover">
+        {(post.data.format ||post.data.growthStage) && <div class="linkDeets"><p>{post.data.format}</p>
           <p>{post.data.growthStage}</p></div>}
-          {post.data.description && <p class="">{post.data.description}</p>}
+          {post.data.description && <p class="bodyPages noMargin">{post.data.description}</p>}
+      </div>
+        
       </a>
     </div>
   ))} 
 <style>
-  .postCardDetail p {
-    color: black; 
+  .linkDeets p{
+    text-transform: none;
   }
+  .postDetails  {
+    padding: 15px;
+    margin: 10px;
+    border-bottom: 3px solid var(--primary-orange);
+  }
+    .postDetails h2, p, a{
+      text-decoration: none;
+    color: var(--dark-brown);
+    }
   </style>

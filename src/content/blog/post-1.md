@@ -1,5 +1,5 @@
 ---
-title: 'Introducing Treeba'
+title: 'Digital Garden'
 startDate: 2025-07-27
 lastUpdated: 2025-07-27
 successionStage: "placenta"
@@ -32,4 +32,14 @@ https://slipbox.eleanorkonik.com/nonfiction/published/2020-06-05+Women+%26+Milit
 https://iandennismiller.github.io/solarpunk/about/ 
 https://yesterweb.org/ 
 
+https://birdtree.land/haiku/thetimberdoodle
+
 <iframe width="560" height="315" src="https://www.youtube.com/embed/6fj-OJ6RcNQ?si=X5stTCdKNHgy59mo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+https://mossfool.neocities.org/sewing - i want a shrine like this for crochet!
+https://e-walk.neocities.org/ - love the website
+https://hillhouse.neocities.org/materials/cursors/ 
+https://gifcities.org/ 
+https://scripted.neocities.org/musicplayer 
+https://sebabastet.neocities.org/
+https://deandro.neocities.org/
