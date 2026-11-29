@@ -508,7 +508,9 @@ a:hover {
     margin-top: -2rem;
     -webkit-text-stroke-width: 0.5px;
   }
-
+.fancyTitle {
+  font-size: 6rem;
+}
   /* Setup for wacky pages - Lore, About, Resources */
   .textWrapperWackySections {
     margin-top: 55vh;
