@@ -1,0 +1,15 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogPost from '../../components/BlogPost.astro';
+
+const pageTitle = "All formats";
+
+const allPosts = await getCollection("blog");
+const formats = [...new Set(allPosts.map((post: any) => post.data.format).flat())];
+
+---
+<BaseLayout pageTitle={pageTitle}>
+  <h2>Find posts by format:</h2>
+  <div class="format">{formats.map((format) => <p class="tag"><a href={`/formaat/${format}`}>{format}</a></p>)}</div>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogPost from '../../components/BlogPost.astro';
+
+export async function getStaticPaths() {
+const allPosts = await getCollection("blog");
+    const uniqueGrowthStages = [...new Set(allPosts.map((post: any) => post.data.growthStages).flat())];
+  return uniqueGrowthStages.map((growthStage) => {
+  const filteredPosts = allPosts.filter((post: any) => post.data.topics.includes(growthStage));
+  return {
+     params: { growthStage }, 
+    props: { posts: filteredPosts },
+  };
+});
+}
+
+const { growthStage } = Astro.params;
+const { posts } = Astro.props;
+---
+<BaseLayout pageTitle={growthStage}>
+  <p>Posts tagged with {growthStage}</p>
+  <ul>
+    {posts.map((post: any) => <BlogPost url={`/posts/${post.id}/`} title={post.data.title}/>)}
+  </ul>
+</BaseLayout>
