@@ -2,28 +2,16 @@
 import { getCollection } from "astro:content";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlogPost from '../../components/BlogPost.astro';
-
 export async function getStaticPaths() {
-  const allPosts = await getCollection("blog");
-  
-  // Filter out posts without growthStages or where it's not an array
-  const postsWithStages = allPosts.filter(post => 
-    Array.isArray(post.data.growthStage) && post.data.growthStage.length > 0
-  );
-  
-  const uniqueGrowthStages = [...new Set(
-    postsWithStages.flatMap(post => post.data.growthStage)
-  )];
-
+const allPosts = await getCollection("blog");
+    const uniqueGrowthStages = [...new Set(allPosts.map((post: any) => post.data.growthStage).flat())];
   return uniqueGrowthStages.map((growthStage) => {
-    const filteredPosts = postsWithStages.filter(
-      (post) => post.data.growthStage.includes(growthStage)
-    );
-    return {
-      params: { growthStage },
-      props: { posts: filteredPosts },
-    };
-  });
+  const filteredPosts = allPosts.filter((post: any) => post.data.topics.includes(growthStage));
+  return {
+    params: { growthStage },
+    props: { posts: filteredPosts },
+  };
+});
 }
 
 const { growthStage } = Astro.params;
@@ -32,9 +20,11 @@ const { posts } = Astro.props;
 <BaseLayout pageTitle={growthStage}>
   <p>Posts with {growthStage}</p>
   <ul>
-    {posts.map((post) => (
+    {posts.map((post: any) => (
       <BlogPost url={`/posts/${post.id}/`} title={post.data.title} />
     ))}
   </ul>
 </BaseLayout>
 ---
+
+
