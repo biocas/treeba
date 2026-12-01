@@ -11,5 +11,5 @@ const growthStages = [...new Set(allPosts.map((post: any) => post.data.growthSta
 ---
 <BaseLayout pageTitle={pageTitle}>
   <h2>Find posts by Growth Stages:</h2>
-  <div class="growthStages">{growthStages.map((growthStage) => <p class="tag"><a href={`/growthStages/${growthStage}`}>{growthStage}</a></p>)}</div>
+  <div class="growthStages">{growthStages.map((growthStage) => <p class="tag"><a href={`/growthStage/${growthStage}`}>{growthStage}</a></p>)}</div>
 </BaseLayout>

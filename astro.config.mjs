@@ -5,7 +5,6 @@ import preact from "@astrojs/preact";
 import { unified } from "@astrojs/markdown-remark";
 import { remarkModifiedTime } from "./remark-modified-time.mjs";
 
-import netlify from '@astrojs/netlify';
 
 export default defineConfig({
   markdown: {
@@ -23,7 +22,5 @@ export default defineConfig({
   },
 
   site: "https://treeba.eu/",
-  integrations: [mdx(), preact()],
-  adapter: netlify(),
-  output: 'server',
+  integrations: [mdx(), preact()]
 });

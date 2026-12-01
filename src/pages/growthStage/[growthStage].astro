@@ -19,7 +19,7 @@ const { growthStage } = Astro.params;
 const { posts } = Astro.props;
 ---
 <BaseLayout pageTitle={growthStage}>
-  <p>Posts tagged with {growthStage}</p>
+  <p>Posts with with {growthStage}</p>
   <ul>
     {posts.map((post: any) => <BlogPost url={`/posts/${post.id}/`} title={post.data.title}/>)}
   </ul>
