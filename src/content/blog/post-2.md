@@ -3,7 +3,7 @@ title: My Second Blog Post
 startDate: 2025-07-27
 lastUpdated: 2025-07-27
 successionStage: "placenta"
-growthStage: "seedling"
+growthStage: "mature forest"
 strataLevel: "groundcover"
 format: "diary entry"
 draft: false

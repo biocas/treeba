@@ -17,10 +17,9 @@
     "dayjs": "^1.11.23",
     "preact": "^10.27.0"
   },
-  "resolutions": {
-    "@netlify/edge-functions-dev": "false"
-  },
   "overrides": {
-    "@netlify/edge-functions-dev": "false"
+    "@netlify/edge-functions-dev": {
+      "optional": true
+    }
   }
 }
