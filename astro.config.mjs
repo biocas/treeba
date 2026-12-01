@@ -23,5 +23,7 @@ export default defineConfig({
   },
 
   site: "https://treeba.eu/",
-  integrations: [mdx(), preact()]
+  integrations: [mdx(), preact()],
+  adapter: netlify(),
+  output: 'server',
 });
