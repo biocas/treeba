@@ -3,11 +3,11 @@ title: My Second Blog Post
 startDate: 2025-07-27
 lastUpdated: 2025-07-27
 successionStage: "placenta"
-growthStage: "mature forest"
+growthStage: "composting"
 strataLevel: "groundcover"
-format: "diary entry"
+format: "Fieldnote"
 draft: false
-topics: ["technology", "learning in public"]
+topics: ["learning in public"]
 tags: ["blogging", "learning in public"]
 description: "After learning some Astro, I couldn't stop!"
 image:

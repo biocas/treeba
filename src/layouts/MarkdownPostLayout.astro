@@ -1,6 +1,8 @@
 ---
 const { frontmatter } = Astro.props;
 import BaseLayout from './BaseLayout.astro';
+const months = ["January", "February", "March", "April", "May", "June", "July","August","September","October","November","December"];
+
 ---
 <style>
     .postfeaturedImg {
@@ -38,6 +40,7 @@ import BaseLayout from './BaseLayout.astro';
       </div>
     <img src={frontmatter.image.url} width="300" alt={frontmatter.image.alt} class="postfeaturedImg" />
     <p>Published on: {frontmatter.startDate.toLocaleDateString()}</p>
+    <p>Planted on: {months[(frontmatter.startDate.getMonth())]} {frontmatter.startDate.getFullYear()}</p>
     <p>{frontmatter.description}</p>
     <slot />
 </BaseLayout>

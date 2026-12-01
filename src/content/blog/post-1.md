@@ -3,9 +3,9 @@ title: 'Digital Garden'
 startDate: 2025-07-27
 lastUpdated: 2025-07-27
 successionStage: "placenta"
-growthStage: "seedling"
+growthStage: "mature"
 strataLevel: "groundcover"
-format: "diary entry"
+format: "Fieldnote"
 draft: false
 topics: ["technology", "learning in public"]
 tags: ["treeba", "regeneration", "learning in public"]

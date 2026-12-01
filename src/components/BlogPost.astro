@@ -1,35 +1,62 @@
 ---
 import { getCollection } from "astro:content";
 const posts = await getCollection('blog');
+const growthIcons = {
+  seedling: '/images/plant.svg',
+  mature: '/images/tree.svg',
+  blossoming: '/images/cherries.svg',
+  composting: '/images/oak leaf.svg',
+}
 const publishedPosts = posts.filter((post) => !post.data.draft);
 const sortedPosts = publishedPosts.sort((a, b) => Date.parse(b.data.lastUpdated.toDateString()) - Date.parse(a.data.lastUpdated.toDateString()));
 const { frontmatter } = Astro.props;
-//title, lastupdated date & creation date? Or just one of them, growth stage, format, maybe description? 
+const months = ["January", "February", "March", "April", "May", "June", "July","August","September","October","November","December"];
 ---
 
   {sortedPosts.map(post => (
     <div class="postDetails">
       <a href={`/blog/${post.id}/`}>
-      <h2 class="moonHover resourceTextOnly noMargin">{post.data.title}</h2>
+      <h2 class="moonHover noMargin">{post.data.title}</h2>
       <div class="postmeta moonHover">
-        {(post.data.format ||post.data.growthStage) && <div class="linkDeets"><p>{post.data.format}</p>
-          <p>{post.data.growthStage}</p></div>}
-          {post.data.description && <p class="bodyPages noMargin">{post.data.description}</p>}
+        {post.data.description && <p class="bodyPages noMargin">{post.data.description}</p>}
+        
+        {(post.data.format ||post.data.growthStage || post.data.startDate) && <div class="linkDeets bodyPages"><p>{post.data.format}</p>
+          {post.data.growthStage === "seedling" && <img class="growthStageIcon" alt="seedling" src={growthIcons.seedling}/> }
+        {post.data.growthStage === "mature" && <img class="growthStageIcon" alt="mature" src={growthIcons.mature}/> }
+        {post.data.growthStage === "blossoming" && <img class="growthStageIcon" alt="blossoming" src={growthIcons.blossoming}/> }
+        {post.data.growthStage === "composting" && <img class="growthStageIcon" alt="composting" src={growthIcons.composting}/> }<p>Last tended to: {months[(post.data.lastUpdated.getMonth())]} {post.data.lastUpdated.getFullYear()}</p></div>}
+          
       </div>
         
       </a>
     </div>
   ))} 
 <style>
+  .growthStageIcon {
+    width: 2rem;
+  }
   .linkDeets p{
     text-transform: none;
+    margin: 0;
   }
   .postDetails  {
     padding: 15px;
     margin: 10px;
     border-bottom: 3px solid var(--primary-orange);
   }
-    .postDetails h2, p, a{
+  .postDetails h2 {
+    font-family: var(--title-font);
+    font-size: 1.3rem;
+    text-decoration: var(--primary-blue) wavy underline;
+    text-decoration-thickness: 2px;
+    margin-bottom: 10px;
+    color: var(--dark-brown);
+  }
+  .postDetails h2:hover {
+    text-decoration: var(--primary-blue) wavy underline;
+    color: var(--primary-orange);
+  }
+    .postDetails p, a{
       text-decoration: none;
     color: var(--dark-brown);
     }

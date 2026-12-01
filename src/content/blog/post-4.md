@@ -5,7 +5,7 @@ lastUpdated: 2025-07-31
 successionStage: "placenta"
 growthStage: "seedling"
 strataLevel: "groundcover"
-format: "diary entry"
+format: "Fieldnote"
 draft: false
 topics: ["technology", "learning in public"]
 tags: ["process", "blogging", "learning in public"]

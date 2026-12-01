@@ -1,4 +1,5 @@
 ---
+//redirects here whem coming from index 
 import { getCollection } from "astro:content";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlogPost from '../../components/BlogPost.astro';
@@ -19,7 +20,7 @@ const { topic } = Astro.params;
 const { posts } = Astro.props;
 ---
 <BaseLayout pageTitle={topic}>
-  <p>Posts tagged with {topic}</p>
+  <p>Find posts themed as {topic}</p>
   <ul>
     {posts.map((post: any) => <BlogPost url={`/posts/${post.id}/`} title={post.data.title}/>)}
   </ul>
