@@ -313,6 +313,7 @@ a:hover {
     text-transform: uppercase;
     font-weight: 300;
     margin: 0.5rem 0;
+    align-items: center;
 }
 
 .resourceModalPills {
@@ -499,7 +500,7 @@ a:hover {
     background-color: var(--transparent-brown);
     border-radius: var(--border-radius-base);
     border: 2px solid var(--primary-green);
-    padding: 10px;
+    padding: 20px;
     font-size: 1.4rem;
     margin-bottom: 1rem;
   }
