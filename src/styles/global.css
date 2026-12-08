@@ -139,11 +139,34 @@ body {
     text-decoration: var(--primary-blue) wavy underline;
     color: var(--primary-orange);
   }
+  .postTitleList {
+    font-family: var(--title-font);
+    font-size: 1.5rem;
+    text-decoration: var(--primary-blue) wavy underline;
+    text-decoration-thickness: 2px;
+    margin-bottom: 10px;
+    color: var(--dark-brown);
+  }
+  .postTitleList:hover {
+    text-decoration: var(--primary-blue) wavy underline;
+    color: var(--primary-orange);
+  }
 .bodyPages {
   font-family: var(--text-font);
   font-size: 1rem;
 }
-
+.filterPageTitle {
+font-family: var(--title-font);
+  font-size: 1rem;
+  text-align: center;
+}
+.filterPageHighlight {
+  font-family: var(--treeba-font);
+  font-size: 5rem;
+  color: var(--links-blue);
+    text-decoration: var(--primary-orange) double underline;
+    text-decoration-thickness: 3px;
+}
 .introHome {
   font-size: 1.615rem;
 }
@@ -284,7 +307,18 @@ a:hover {
   width: 100%;
   position: relative;
 }
-
+.postContent {
+    display: flex;
+    flex-direction: column;
+    margin: 2rem 15vw 1rem;
+    background-color: var(--background-light-green);
+    padding: 3rem;
+    height: 80vh;
+    overflow: scroll;
+    border-radius: 22px;
+    border: 2px solid var(--primary-green);
+    color: var(--dark-brown);
+  }
 .containerScrollonScreen {
   background-size: cover;
   background-repeat: no-repeat;
@@ -517,7 +551,11 @@ a:hover {
     gap: 1rem;
     width: 90%;
   }
-
+.postContent {
+           margin: 4rem 1rem 0;
+        padding: 1rem;
+        height: 80vh;
+  }
   /* Headings */
   .introHome {
     background-color: var(--transparent-brown);
@@ -528,6 +566,9 @@ a:hover {
     margin-bottom: 1rem;
   }
 
+  .postTitle {
+    line-height: 5rem;
+  }
   .mainTreebaTitle {
     font-size: 21vw;
     margin-top: -2rem;
