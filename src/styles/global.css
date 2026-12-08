@@ -569,6 +569,12 @@ a:hover {
   .postTitle {
     line-height: 5rem;
   }
+  .postTitleList {
+    font-size: 1.2rem;
+  }
+  .filterPageHighlight {
+    font-size: 3rem;
+  }
   .mainTreebaTitle {
     font-size: 21vw;
     margin-top: -2rem;
