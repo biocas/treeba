@@ -3,13 +3,11 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import preact from "@astrojs/preact";
 import { unified } from "@astrojs/markdown-remark";
-import { remarkModifiedTime } from "./remark-modified-time.mjs";
 
 
 export default defineConfig({
   markdown: {
     processor: unified({
-      remarkPlugins: [remarkModifiedTime],
     }),
   },
 

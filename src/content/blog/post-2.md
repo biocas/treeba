@@ -5,7 +5,7 @@ lastUpdated: 2025-07-27
 successionStage: "placenta"
 growthStage: "composting"
 strataLevel: "groundcover"
-format: "Fieldnote"
+format: "fieldnote"
 draft: false
 topics: ["philosophy"]
 tags: ["blogging", "learning in public"]

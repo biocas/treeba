@@ -16,7 +16,7 @@ const months = ["January", "February", "March", "April", "May", "June", "July","
   {sortedPosts.map(post => (
     <div class="postDetails">
       <a href={`/blog/${post.id}/`}>
-      <h2 class="moonHover noMargin">{post.data.title}</h2>
+      <h2 class="moonHover noMargin postTitle">{post.data.title}</h2>
       <div class="postmeta moonHover">
         {post.data.description && <p class="bodyPages noMargin">{post.data.description}</p>}
         
@@ -40,18 +40,6 @@ const months = ["January", "February", "March", "April", "May", "June", "July","
     padding: 15px;
     margin: 10px;
     border-bottom: 3px solid var(--primary-orange);
-  }
-  .postDetails h2 {
-    font-family: var(--title-font);
-    font-size: 1.3rem;
-    text-decoration: var(--primary-blue) wavy underline;
-    text-decoration-thickness: 2px;
-    margin-bottom: 10px;
-    color: var(--dark-brown);
-  }
-  .postDetails h2:hover {
-    text-decoration: var(--primary-blue) wavy underline;
-    color: var(--primary-orange);
   }
     .postDetails p, a{
       text-decoration: none;

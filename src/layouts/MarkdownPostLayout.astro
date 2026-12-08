@@ -6,6 +6,10 @@ const growthIcons = {
   blossoming: "/images/cherries.svg",
   composting: "/images/oak leaf.svg",
 };
+const formatIcons = {
+fieldnote: "/images/rock.svg", 
+essay: "/images/mountain.svg"
+}; 
 import BaseLayout from "./BaseLayout.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
@@ -48,6 +52,21 @@ const months = [
     overflow: scroll;
     border-radius: 22px;
     border: 2px solid var(--primary-green);
+    color: var(--dark-brown);
+  }
+
+  .postHeader a {
+    color: var(--dark-brown);
+    text-decoration: none;
+    font-size: 1rem;
+    font-family: var(--text-font);
+    font-weight: 300;
+    text-transform: uppercase;
+  }
+  .growthLevelA {
+    display: flex; 
+    gap: 5px;
+    align-items: center;
   }
   .postHeader {
     display: flex;
@@ -55,15 +74,35 @@ const months = [
     gap: 1rem;
     align-items: center;
   }
+  .resourceModalPills {
+    font-family: var(--title-font);
+    font-size: 0.7rem;
+  }
   .backTo {
     display: none;
   }
-  .whimsyTitle {
-    color: var(--dark-brown);
-    font-weight: bold;
-    text-align: left;
-    font-size: 3rem;
+  .postTitle {
+    text-decoration: var(--primary-orange) wavy underline;
+    margin: 1rem 0 2rem;
   }
+  .postDescription {
+    font-family: var(--text-font);
+    font-weight: 300;
+  }
+  .tagsWrapper {
+    align-items: center;
+    margin: 1rem 0 1rem;
+  }
+   @media only screen and (max-width: 767px) {
+      .postContent {
+           margin: 4rem 1rem 0;
+        padding: 1rem;
+        height: 80vh;
+  }
+  .postTitle {
+    line-height: 5rem;
+  }
+   }
 </style>
 <BaseLayout pageTitle={frontmatter.title}>
   <Header />
@@ -74,57 +113,70 @@ const months = [
       </a>
       <div class="postContent">
         <div class="postHeader">
-          <a href={`/format/${frontmatter.format}`}><h3 class="noMargin">{frontmatter.format}</h3></a>
+           {frontmatter.format === "fieldnote" && (
+            <a href={`/format/fieldnote`} class="moonHover growthLevelA">
+              <img
+                class="growthStageIcon"
+                alt="fieldnote"
+                src={formatIcons.fieldnote}
+              /><span>fieldnote</span>
+            </a>
+          )}
+          {frontmatter.format === "essay" && (
+            <a href={`/format/essay`} class="moonHover growthLevelA">
+              <img
+                class="growthStageIcon"
+                alt="essay"
+                src={formatIcons.essay}
+              /><span>essay</span>
+            </a>
+          )}
           {frontmatter.growthStage === "seedling" && (
-            <a href={`/growthStage/seedling`}>
+            <a href={`/growthStage/seedling`} class="moonHover growthLevelA">
               <img
                 class="growthStageIcon"
                 alt="seedling"
                 src={growthIcons.seedling}
-              />
+              /><span>Seedling</span>
             </a>
           )}
           {frontmatter.growthStage === "mature" && (
-            <a href={`/growthStage/mature`}><img
+            <a href={`/growthStage/mature`} class="moonHover growthLevelA"><img
               class="growthStageIcon"
               alt="mature"
               src={growthIcons.mature}
-            /></a>
+            /><span>Mature</span></a>
             
           )}
           {frontmatter.growthStage === "blossoming" && (
-            <a href={`/growthStage/blossoming`}><img
+            <a href={`/growthStage/blossoming`} class="moonHover growthLevelA"><img
               class="growthStageIcon"
               alt="blossoming"
               src={growthIcons.blossoming}
-            /></a>
+            />Blossoming</a>
           )}
           {frontmatter.growthStage === "composting" && (
-           <a href={`/growthStage/composting`}> <img
+           <a href={`/growthStage/composting`} class="moonHover growthLevelA"> <img
               class="growthStageIcon"
               alt="composting"
               src={growthIcons.composting}
-            /></a>
+            />Composting</a>
           )}
-          {frontmatter.topics.map((topic: string) => (
-            <a class="topic" href={`/topics/${topic}`}>
-              {topic}
-            </a>
-          ))}
         </div>
-        <h1 class="whimsyTitle noMargin">{frontmatter.title}</h1>
-        <h2 class="noMargin">{frontmatter.description}</h2>
-        <div class="tags">
+        <h1 class="postTitle">{frontmatter.title}</h1>
+        <h2 class="postDescription noMargin">{frontmatter.description}</h2>
+        <div class="tagsWrapper">
           {frontmatter.tags.map((tag: string) => (
-            <a class="tag resourceModalPills" href={`/tags/${tag}`}>
+            <a class="tag resourceModalPills moonHover" href={`/tags/${tag}`}>
               {tag}
             </a>
           ))}
         </div>
-        <p>
+        <p class="noMargin dateDeets">
           Planted on: {months[frontmatter.startDate.getMonth()]}{" "}
           {frontmatter.startDate.getFullYear()}
         </p>
+        
         <slot />
       </div>
     </div>

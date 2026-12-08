@@ -5,7 +5,7 @@ lastUpdated: 2025-07-31
 successionStage: "placenta"
 growthStage: "seedling"
 strataLevel: "groundcover"
-format: "Fieldnote"
+format: "fieldnote"
 draft: false
 topics: ["technology"]
 tags: ["process", "blogging", "learning in public"]

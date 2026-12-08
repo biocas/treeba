@@ -123,6 +123,22 @@ body {
   -webkit-text-stroke-color: black;
 }
 
+  .dateDeets {
+   font-family: var(--title-font);
+    font-size: 0.8rem;
+  }
+  .postTitle {
+    font-family: var(--title-font);
+    font-size: 3rem;
+    text-decoration: var(--primary-blue) wavy underline;
+    text-decoration-thickness: 2px;
+    margin-bottom: 10px;
+    color: var(--dark-brown);
+  }
+  .postTitle:hover {
+    text-decoration: var(--primary-blue) wavy underline;
+    color: var(--primary-orange);
+  }
 .bodyPages {
   font-family: var(--text-font);
   font-size: 1rem;
@@ -330,9 +346,11 @@ a:hover {
   font-size: 1rem;
   font-family: var(--text-font);
   font-weight: 300;
-
 }
-
+.resourceModalPills:hover {
+  color: var(--links-blue);
+  border: 2px solid var(--links-blue);
+}
 
 /* Grids */
 .bookGrid {

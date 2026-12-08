@@ -5,7 +5,7 @@ lastUpdated: 2025-07-27
 successionStage: "placenta"
 growthStage: "mature"
 strataLevel: "groundcover"
-format: "Fieldnote"
+format: "fieldnote"
 draft: false
 topics: ["technology"]
 tags: ["treeba", "regeneration", "learning in public"]

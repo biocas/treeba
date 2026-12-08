@@ -5,7 +5,7 @@ lastUpdated: 2025-07-27
 successionStage: "placenta"
 growthStage: "seedling"
 strataLevel: "groundcover"
-format: "Fieldnote"
+format: "fieldnote"
 draft: false
 topics: ["fiber arts"]
 tags: ["blogging", "learning in public", "resting"]
