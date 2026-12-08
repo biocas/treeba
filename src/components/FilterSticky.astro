@@ -1,0 +1,159 @@
+---
+import { getCollection } from "astro:content";
+const resources = await getCollection("resources");
+const uniqueTags = [
+  ...new Set(resources.map((post: any) => post.data.tags).flat()),
+];
+const uniqueThemes = [
+  ...new Set(resources.map((post: any) => post.data.topics).flat()),
+];
+---
+<style> 
+  .filters summary {
+    color: var(--stroke-green);
+    font-size: 0.8rem;
+  }
+  .filters summary::marker {
+    display: none;
+    content: "";
+  }
+  .buttonPill:hover .listItem {
+    color: var(--background-light-green);
+  }
+  .filters ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .listItem {
+    font-family: var(--text-font);
+    color: var(--stroke-green);
+  }
+  .filterForm {
+    position: absolute;
+    bottom: 8vh;
+    height: 28vh;
+    overflow-y: scroll;
+  }
+  @media only screen and (max-width: 767px) {
+    .filters summary {
+      font-size: 0.5rem;
+    }
+    .filterForm {
+      bottom: 5vh;
+      width: 40vw;
+      height: 28vh;
+      padding: 5px;
+    }
+  }
+</style>
+<div class="filters">
+        <div>
+          <details name="mytagList">
+            <summary class="resourceModalTitle buttonPill">
+              Filter by tag
+            </summary>
+            <form class="resourceModalTitle buttonPill filterForm" id="tagList">
+              <ul>
+                {uniqueTags.map((tag, index) => {
+                  return (
+                    <li class="listItem">
+                      <input
+                        type="checkbox"
+                        id={`${index}Tag`}
+                        name={tag}
+                        value={tag}
+                      />
+                      <label for={`${index}Tag`}>{tag.toLowerCase()}</label>
+                    </li>
+                  );
+                })}
+              </ul>
+            </form>
+          </details>
+        </div>
+        <div>
+          <details name="myThemeList">
+            <summary class="resourceModalTitle buttonPill">
+              Filter by theme
+            </summary>
+            <form
+              class="resourceModalTitle buttonPill filterForm"
+              id="themeList"
+            >
+              <ul>
+                {uniqueThemes.map((topic, index) => {
+                  return (
+                    <li class="listItem">
+                      <input
+                        type="checkbox"
+                        id={`${index}Topic`}
+                        name={topic}
+                        value={topic}
+                      />
+                      <label for={`${index}Topic`}>{topic.toLowerCase()}</label>
+                    </li>
+                  );
+                })}
+              </ul>
+            </form>
+          </details>
+        </div>
+      </div>
+      <script>
+  const tagFilter = document.querySelectorAll("#tagList input");
+  const themeFilter = document.querySelectorAll("#themeList input");
+  let checkedTags = [];
+  let checkedThemes = [];
+
+  for (var i = 0; i < tagFilter.length; i++) {
+    tagFilter[i].addEventListener("change", () => {
+      for (const checkbox of tagFilter) {
+        var newItem = checkbox.name;
+        if (checkbox.checked === true) {
+          if (checkedTags.indexOf(newItem) === -1) {
+            checkedTags.push(newItem);
+          }
+        } else {
+          const indexedTag = checkedTags.indexOf(newItem);
+          if (indexedTag !== -1) {
+            checkedTags.splice(indexedTag, 1);
+          }
+        }
+      }
+    });
+  }
+  for (var i = 0; i < themeFilter.length; i++) {
+    themeFilter[i].addEventListener("change", () => {
+      for (const checkbox of themeFilter) {
+          var newItem = checkbox.name;
+        if (checkbox.checked === true) {
+          if (checkedThemes.indexOf(newItem) === -1) {
+            checkedThemes.push(newItem);
+          } 
+        } else {
+            const indexedTag = checkedThemes.indexOf(newItem);
+          if (indexedTag !== -1) {
+            checkedThemes.splice(indexedTag, 1);
+          }
+          }
+      }
+
+        console.log("all checked tags: " + checkedThemes);
+    });
+  }
+
+  //update output books lists etc - Web components with custom elements - https://docs.astro.build/en/guides/client-side-scripts/#web-components-with-custom-elements
+  //I think I need to create a web components to be able to re render the collections
+  //  https://docs.astro.build/en/guides/client-side-scripts/
+/*
+class resourceCollection extends HTMLElement {
+    connectedCallback() {
+      // code here - when i add the code here it console.log() doesnt work so I'll try later once I have everything ready
+    }
+  }
+
+  // Tell the browser to use our resourceCollection class for <resourceCollection> elements.
+  customElements.define("resource-collection", resourceCollection); */
+  
+</script>

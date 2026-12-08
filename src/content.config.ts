@@ -15,11 +15,7 @@ const blog = defineCollection({
     draft: z.boolean().default(true),
     topics: z.array(z.string()).optional(),
     tags: z.array(z.string()).optional(),
-    description: z.string(),
-    image: z.object({
-      url: z.string(),
-      alt: z.string()
-    })
+    description: z.string()
   })
 });
 const resources = defineCollection({

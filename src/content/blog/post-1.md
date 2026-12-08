@@ -1,5 +1,5 @@
 ---
-title: 'Digital Garden'
+title: Digital Garden
 startDate: 2025-07-27
 lastUpdated: 2025-07-27
 successionStage: "placenta"
@@ -7,14 +7,11 @@ growthStage: "mature"
 strataLevel: "groundcover"
 format: "Fieldnote"
 draft: false
-topics: ["technology", "learning in public"]
+topics: ["technology"]
 tags: ["treeba", "regeneration", "learning in public"]
 description: 'Today I am setting up the website for my Treeba digital garden'
-image:
-    url: 'https://docs.astro.build/assets/rose.webp'
-    alt: 'The Astro logo on a dark background with a pink glow.'
 ---
-## What I've accomplished
+## What I've accomplished dffd
 
 1. **Installing Astro**: First, I created a new Astro project and set up my online accounts.
 
@@ -43,3 +40,11 @@ https://gifcities.org/
 https://scripted.neocities.org/musicplayer 
 https://sebabastet.neocities.org/
 https://deandro.neocities.org/
+https://melonking.net/melon?z=/universe/ 
+https://melonking.net/melon?z=/frames/thoughts 
+https://satyrs.eu/words - soo cool i wanna do this
+https://cloudhiker.net/ 
+https://neal.fun/size-of-life/ 
+https://diygarden.nekoweb.org/garden 
+https://snailsongs.neocities.org/projects/sourdough 
+https://pixelsafari.neocities.org/misc/

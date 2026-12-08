@@ -207,7 +207,12 @@ a:hover {
 .icon:hover {
   transform: rotate(-20deg);
 }
-
+  .growthStageIcon {
+    width: 1.5rem;
+  }
+  .growthStageIcon:hover {
+    transform: rotate(-10deg);
+  }
 /* Wrappers */
 
 .tagsWrapper {

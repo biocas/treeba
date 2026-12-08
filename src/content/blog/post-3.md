@@ -1,5 +1,5 @@
 ---
-title: My Third Blog Post
+title: Textile Fibers
 startDate: 2025-07-27
 lastUpdated: 2025-07-27
 successionStage: "placenta"
@@ -7,11 +7,8 @@ growthStage: "seedling"
 strataLevel: "groundcover"
 format: "Fieldnote"
 draft: false
-topics: ["technology", "learning in public"]
+topics: ["fiber arts"]
 tags: ["blogging", "learning in public", "resting"]
 description: "But I do feel like a nap now."
-image:
-    url: "https://docs.astro.build/assets/arc.webp"
-    alt: "The Astro logo on a dark background with a purple gradient arc."
 ---
-I did have a nap, and it was glourious. 
+[ ](https://fossilfibers.wordpress.com/2023/01/24/percentage-based-scour-method-by-fossil-fibers-and-longdrawjames/)
