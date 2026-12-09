@@ -9,11 +9,10 @@ const topics = [...new Set(publishedPosts.map((post: any) => post.data.topics).f
 const formats = [...new Set(publishedPosts.map((post: any) => post.data.format).flat())];
 
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Navigation from "../components/Navigation.astro";
 const pageTitle = "The Digital Forest";
 import Header from "../components/Header.astro";
 import BlogPost from "../components/BlogPost.astro";
-
+import TextSectionWacky from "../layouts/TextSectionWacky.astro";
 const currentLocale = Astro.currentLocale; // Get the current locale (e.g., 'en', 'es', 'fr')
 export async function getStaticPaths() {
   return ["en", "pt"].map((lang) => {
@@ -23,43 +22,51 @@ export async function getStaticPaths() {
 ---
 <style>
 body {
-    background-image: url("/images/forestbck.png");
+    background-image: url("/images/forestbckroll.png");
     background-color: var(--primary-green);
     background-size: cover;
     background-repeat: no-repeat;
     
   }
+  .forestTitle {
+    font-family: var(--treeba-font);
+    text-align: center;
+    font-size: 15vw;
+    word-spacing: -2rem;
+    color: var(--primary-orange);
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: var(--primary-pink);
+  }
+  .blurbsWrapper {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 1rem;
+  }
   </style>
 <BaseLayout currentLocale={currentLocale}>
   <Header/>
-  <Navigation/>
+ <h1 class="forestTitle noMargin">Woodlands</h1>
+ <section class="homeContent">
+<div class="blurbsWrapper">
 
-<ul class="latestPosts">
-<BlogPost/></ul>
-<h6>Themes</h6>
-<ul class="postsGrowthStages">
-    <li>
-    {topics.map((topic) => <a href={`/themes/${topic}`}>{topic}</a>)}
-    </li>
-</ul>
- <h6>Tags</h6>
-<ul class="postsTags">
-    <li>
-    {tags.map((tag) => <a href={`/tags/${tag}`}>{tag}</a>)}
-    </li>
-</ul>
+<TextSectionWacky color="var(--primary-orange)" borderRadius="22px" border="1px solid white" flexBasis="20vw" textColour="white" alignSelf="flex-end"> 
+    <h2>Search</h2>
+</TextSectionWacky>
+<TextSectionWacky color="var(--primary-pink)" borderRadius="22px" border="1px solid white" flexBasis="20vw" textColour="white" alignSelf="flex-end"> 
+    <h2>Growth Stages</h2>
+</TextSectionWacky>
+<TextSectionWacky color="var(--primary-blue)" borderRadius="22px" border="1px solid white" flexBasis="20vw" textColour="white" alignSelf="flex-end"> 
+    <h2>Format</h2>
+</TextSectionWacky>
+<TextSectionWacky color="var(--primary-green)" borderRadius="22px" border="1px solid white" flexBasis="20vw" textColour="white" alignSelf="flex-end"> 
+    <h2>Themes & Tags</h2>
+</TextSectionWacky>
+</div>
+<div class="">
+<BlogPost/>
 
-<h6>Growth Stage</h6>
-<ul class="postsGrowthStages">
-    <li>
-    {growthStages.map((growthStage) => <a href={`/tags/${growthStage}`}>{growthStage}</a>)}
-    </li>
-</ul>
-<h6>Format</h6>
-<ul class="postsGrowthStages">
-    <li>
-    {formats.map((format) => <a href={`/tags/${format}`}>{format}</a>)}
-    </li>
-</ul>
+</div>
+ </section>
+
 </BaseLayout>
 

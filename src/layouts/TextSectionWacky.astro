@@ -1,12 +1,12 @@
 ---
-const { color, border, flexBasis, textColour, alignSelf, extraSideSpace } = Astro.props;
+const { color, border, flexBasis, textColour, alignSelf, extraSideSpace, borderRadius } = Astro.props;
 ---
 
 <section class="textSectionWacky">
     <slot />
  </section>
 
-  <style define:vars={{ color , border, flexBasis, textColour, alignSelf, extraSideSpace }}>
+  <style define:vars={{ color , border, flexBasis, textColour, alignSelf, extraSideSpace, borderRadius }}>
 .textSectionWacky {
     z-index: 11;
     background-color: var(--color);
@@ -17,5 +17,6 @@ const { color, border, flexBasis, textColour, alignSelf, extraSideSpace } = Astr
     align-self: var(--alignSelf);
     margin-left: var(--extraSideSpace);
     margin-right: var(--extraSideSpace);
+    border-radius: var(--borderRadius);
 }
   </style>
