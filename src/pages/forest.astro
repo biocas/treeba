@@ -1,7 +1,6 @@
 ---
-import PagefindConfig from "astro-pagefind/components/PagefindConfig.astro";
 import Search from "astro-pagefind/components/Search.astro";
-
+// search functionality https://dteather.com/blogs/astro-search-bar/ 
 import { getCollection } from "astro:content";
 const posts = await getCollection('blog');
 const publishedPosts = posts.filter((post) => !post.data.draft);
@@ -54,10 +53,9 @@ body {
  <h1 class="forestTitle noMargin">Woodlands</h1>
  <section class="homeContent">
 <div class="blurbsWrapper">
-
+<Search instance="search" className="pagefind-ui" searchboxOptions={{ placeholder: "search" }} />
 <TextSectionWacky color="var(--primary-orange)" borderRadius="22px" border="1px solid white" flexBasis="20vw" textColour="white" alignSelf="flex-end"> 
-    <h2>Search</h2>
-    <Search instance="search" className="pagefind-ui" searchboxOptions={{ placeholder: "search" }} />
+    
 
 </TextSectionWacky>
 <TextSectionWacky color="var(--primary-pink)" borderRadius="22px" border="1px solid white" flexBasis="20vw" textColour="white" alignSelf="flex-end"> 

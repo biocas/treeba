@@ -530,7 +530,20 @@ a:hover {
   font-family: var(--title-font);
   font-size: 14px;
 }
-
+/* Search bar */
+.pf-searchbox-input, .pf-searchbox-dropdown {
+background-color: var(--background-light-green) !important;
+border: 2px solid var(--stroke-green) !important;
+  color: var(--links-blue) !important;
+  font-family: var(--title-font) !important;
+  font-size: 0.7rem !important;
+}
+.pf-searchbox-input::placeholder, .pf-searchbox-footer, .pf-searchbox-status {
+  color: var(--links-blue) !important;
+}
+.pf-searchbox-input-wrapper::before {
+  background-color: var(--links-blue) !important;
+}
 /* dark and light mode toggle styles
   html.dark {
     background-color: #0d0950;
