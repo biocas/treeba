@@ -3,7 +3,14 @@ import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import { getCollection } from "astro:content";
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import BlogPost from '../../components/BlogPost.astro';
+const growthIcons = {
+  seedling: '/images/plant.svg',
+  mature: '/images/tree.svg',
+  blossoming: '/images/cherries.svg',
+  composting: '/images/oak leaf.svg',
+}
+const months = ["January", "February", "March", "April", "May", "June", "July","August","September","October","November","December"];
+
 
 export async function getStaticPaths() {
 const allPosts = await getCollection("blog");
@@ -33,15 +40,42 @@ const { posts } = Astro.props;
     background-color: var(--primary-green);
     flex-direction: column;
   }
+  .postDetails p, a{
+      text-decoration: none;
+    color: var(--dark-brown);
+    }
+    @media only screen and (max-width: 767px)  {
+      
+    .postDetails {
+   padding: 0; 
+        margin: 10px 0 20px 0;
+  } 
+
+    }
 </style>
 <BaseLayout pageTitle={format}>
    <div class="containerScrollonScreen">
     <Header />
     <div class="postContent">
   <p class="filterPageTitle">See all <span class="filterPageHighlight">{format}s</span>:</p>
-  <div>
-    {posts.map((post: any) => <BlogPost url={`/posts/${post.id}/`} title={post.data.title}/>)}
-  </div>
+ {posts.map(post => (
+    <div class="postDetails">
+      <a href={`/blog/${post.id}/`}>
+      <h2 class="moonHover noMargin postTitleList">{post.data.title}</h2>
+      <div class="postmeta moonHover">
+        {post.data.description && <p class="bodyPages noMargin">{post.data.description}</p>}
+        
+        {(post.data.format ||post.data.growthStage || post.data.startDate) && <div class="linkDeets bodyPages"><p>{post.data.format.toUpperCase()}</p>
+          {post.data.growthStage === "seedling" && <img class="growthStageIcon" alt="seedling" src={growthIcons.seedling}/> }
+        {post.data.growthStage === "mature" && <img class="growthStageIcon" alt="mature" src={growthIcons.mature}/> }
+        {post.data.growthStage === "blossoming" && <img class="growthStageIcon" alt="blossoming" src={growthIcons.blossoming}/> }
+        {post.data.growthStage === "composting" && <img class="growthStageIcon" alt="composting" src={growthIcons.composting}/> }<p>Last tended to: {months[(post.data.lastUpdated.getMonth())]} {post.data.lastUpdated.getFullYear()}</p></div>}
+          
+      </div>
+        
+      </a>
+    </div>
+  ))} 
     </div>
 <Footer/>
   </div>

@@ -8,7 +8,7 @@ strataLevel: "groundcover"
 format: "fieldnote"
 draft: false
 topics: ["technology"]
-tags: ["process", "blogging", "learning in public"]
+tags: ["process", "learning in public"]
 description: "What I am doing after finishing the Astro tutorial"
 ---
 Once I am done with the tutorial, I aim to desing this digital garden in an aesthetic strongly based on Y2K designs, a nod to the time I fell in love with the internet, and organic textures, colours and structures to reflect the focus of my research: planetary regeneration. 
