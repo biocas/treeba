@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 const allPosts = await getCollection("blog");
     const uniqueFormats = [...new Set(allPosts.map((post: any) => post.data.format).flat())];
   return uniqueFormats.map((format) => {
-  const filteredPosts = allPosts.filter((post: any) => post.data.topics.includes(format));
+  const filteredPosts = allPosts.filter((post: any) => post.data.format.includes(format));
   return {
     params: { format },
     props: { posts: filteredPosts },

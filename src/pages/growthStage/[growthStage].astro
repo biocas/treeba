@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 const allPosts = await getCollection("blog");
     const uniqueGrowthStages = [...new Set(allPosts.map((post: any) => post.data.growthStage).flat())];
   return uniqueGrowthStages.map((growthStage) => {
-  const filteredPosts = allPosts.filter((post: any) => post.data.topics.includes(growthStage));
+  const filteredPosts = allPosts.filter((post: any) => post.data.growthStage.includes(growthStage));
   return {
     params: { growthStage },
     props: { posts: filteredPosts },
