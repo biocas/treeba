@@ -68,7 +68,7 @@ const { posts } = Astro.props;
           {post.data.growthStage === "seedling" && <img class="growthStageIcon" alt="seedling" src={growthIcons.seedling}/> }
         {post.data.growthStage === "mature" && <img class="growthStageIcon" alt="mature" src={growthIcons.mature}/> }
         {post.data.growthStage === "blossoming" && <img class="growthStageIcon" alt="blossoming" src={growthIcons.blossoming}/> }
-        {post.data.growthStage === "composting" && <img class="growthStageIcon" alt="composting" src={growthIcons.composting}/> }<p>Last tended to: {months[(post.data.lastUpdated.getMonth())]} {post.data.lastUpdated.getFullYear()}</p></div>}
+        {post.data.growthStage === "composting" && <img class="growthStageIcon" alt="composting" src={growthIcons.composting}/> }<p>Planted: {months[(post.data.startDate.getMonth())]} {post.data.startDate.getFullYear()}</p></div>}
           
       </div>
         

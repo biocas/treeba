@@ -62,8 +62,8 @@ const months = [
     font-family: var(--title-font);
     font-size: 0.7rem;
   }
-  .backTo {
-    display: none;
+  .backTo img{
+    width: 5vw;
   }
   .postTitle {
     text-decoration: var(--primary-orange) wavy underline;
@@ -92,9 +92,6 @@ const months = [
   <Header />
   <div class="containerScrollonScreen">
     <div class="containFooter">
-      <a href="/forest/" class="moonHover backTo">
-        Back to the Forest
-      </a>
       <div class="postContent">
         <div class="postHeader">
            {frontmatter.format === "fieldnote" && (
@@ -162,6 +159,9 @@ const months = [
         </p>
         
         <slot />
+
+      <a href="/forest/" class="moonHover backTo"><img src="/images/backarrow.gif" alt="back arrow"/>
+      </a>
       </div>
     </div>
     <Footer />

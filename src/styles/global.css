@@ -210,7 +210,6 @@ h5 {
 a {
   font-family: var(--title-font);
   text-decoration: underline;
-  color: white;
 }
 
 a:hover {
@@ -467,6 +466,13 @@ a:hover {
 }
 
 /* Buttons */
+.inlineImgLink {
+  font-family: var(--title-font);
+  font-size: 0.8rem;
+}
+.inlineImgLink:hover img {
+  transform: rotate(-20deg);
+}
 .gifBttn {
   display: flex;
   margin-top: 1rem;
@@ -532,17 +538,17 @@ a:hover {
 }
 /* Search bar */
 .pf-searchbox-input, .pf-searchbox-dropdown {
-background-color: var(--background-light-green) !important;
-border: 2px solid var(--stroke-green) !important;
-  color: var(--links-blue) !important;
+background-color: var(--primary-purple) !important;
+border: 2px solid var(--primary-yellow) !important;
+  color: white !important;
   font-family: var(--title-font) !important;
   font-size: 0.7rem !important;
 }
 .pf-searchbox-input::placeholder, .pf-searchbox-footer, .pf-searchbox-status {
-  color: var(--links-blue) !important;
+  color:white  !important;
 }
 .pf-searchbox-input-wrapper::before {
-  background-color: var(--links-blue) !important;
+  background-color: white !important;
 }
 /* dark and light mode toggle styles
   html.dark {

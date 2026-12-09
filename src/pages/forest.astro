@@ -1,13 +1,21 @@
 ---
 import Search from "astro-pagefind/components/Search.astro";
-// search functionality https://dteather.com/blogs/astro-search-bar/ 
+// search functionality https://dteather.com/blogs/astro-search-bar/
 import { getCollection } from "astro:content";
-const posts = await getCollection('blog');
+const posts = await getCollection("blog");
 const publishedPosts = posts.filter((post) => !post.data.draft);
-const tags = [...new Set(publishedPosts.map((post: any) => post.data.tags).flat())];
-const growthStages = [...new Set(publishedPosts.map((post: any) => post.data.growthStage).flat())];
-const topics = [...new Set(publishedPosts.map((post: any) => post.data.topics).flat())];
-const formats = [...new Set(publishedPosts.map((post: any) => post.data.format).flat())];
+const tags = [
+  ...new Set(publishedPosts.map((post: any) => post.data.tags).flat()),
+];
+const growthStages = [
+  ...new Set(publishedPosts.map((post: any) => post.data.growthStage).flat()),
+];
+const topics = [
+  ...new Set(publishedPosts.map((post: any) => post.data.topics).flat()),
+];
+const formats = [
+  ...new Set(publishedPosts.map((post: any) => post.data.format).flat()),
+];
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 const pageTitle = "The Digital Forest";
@@ -22,12 +30,15 @@ export async function getStaticPaths() {
 }
 ---
 <style>
-body {
+  body {
     background-image: url("/images/forestbckroll.png");
     background-color: var(--primary-green);
     background-size: cover;
     background-repeat: no-repeat;
-    
+  }
+  .homeContent {
+    gap: 2.5rem;
+    margin: 2rem;
   }
   .forestTitle {
     font-family: var(--treeba-font);
@@ -42,41 +53,200 @@ body {
     display: flex;
     flex-flow: column nowrap;
     gap: 1rem;
+    width: 25vw;
+  }
+  .tagsWrapper {
+    gap: 2px;
   }
   .FeedContentWrapper {
-    background-color: var(--transparent-yellow);
+    background-color: rgba(254, 249, 110, 0.8);
     border: 4px solid var(--primary-blue);
+    overflow: scroll;
+    height: 100vh;
+    width: 60vw;
+    padding: 1rem;
   }
-  </style>
+  .growthStageIcon {
+    margin-left: 5px;
+    margin-right: 2px;
+  }
+  .paraHasIcons {
+    line-height: 1.8rem;
+  }
+  .forestHeading, .forestHeadingBlueBck {
+    font-family: var(--title-font);
+    font-size: 2rem;
+    text-decoration: var(--primary-blue) wavy underline;
+    text-decoration-thickness: 2px;
+    margin-bottom: 10px;
+    color: var(--dark-brown);
+  }
+  .forestHeading {
+    text-decoration: var(--primary-blue) wavy underline;
+    color: var(--dark-brown);
+  }
+  .forestHeadingBlueBck {
+ text-decoration: var(--primary-yellow) wavy underline;
+    color: var(--dark-brown);
+  }
+  .forestHeading:hover {
+    color: var(--primary-orange);
+    text-decoration: var(--primary-yellow) wavy underline;
+  }
+  .forestHeadingBlueBck:hover {
+    color: var(--primary-orange);
+    text-decoration: var(--primary-purple) wavy underline;
+  }
+  .forestTreebaHeading {
+    font-family: var(--treeba-font);
+    font-size: 3rem;
+    word-spacing: -1rem;
+    text-decoration: var(--primary-purple) double underline;
+    text-decoration-thickness: 3px;
+    margin-bottom: 10px;
+    color: var(--primary-orange);
+  }
+  .bodyPages a{
+ color: inherit;
+  }
+   .bodyPages a:hover {
+ color: var(--links-blue);
+  }
+  .buttonPill  {
+    font-size: 0.6rem;
+    padding: 5px;
+    border: 2px solid var(--stroke-green);
+    border-radius: 11px;
+    color: var(--stroke-green);
+  }
+</style>
 <BaseLayout currentLocale={currentLocale}>
-  <Header/>
- <h1 class="forestTitle noMargin">Woodlands</h1>
- <section class="homeContent">
-<div class="blurbsWrapper">
-<Search instance="search" className="pagefind-ui" searchboxOptions={{ placeholder: "search" }} />
-<TextSectionWacky color="var(--primary-orange)" borderRadius="22px" border="1px solid white" flexBasis="20vw" textColour="white" alignSelf="flex-end"> 
-    <h2>Growth Stages</h2>
-<p>Every post has a growth stage indicating how much it has grown. <a
-                        class="noMargin moonHover growthLevelA"
-                        href={`/growthStage/seedlings`}
-                      > <span>Seedlings</span><img src="/images/plant.svg" alt="seedling" class="growthStageIcon"/>
-                      </a>  are posts that have just popped up in my mind. Mature posts <img src="/images/tree.svg" alt="mature tree" class="growthStageIcon"/> are more robust; When posts are blossoming <img src="/images/cherries.svg" alt="blossoming" class="growthStageIcon"/>, they are fruiting for other beings/ideas; finally, posts that are composting <img src="/images/oak leaf.svg" alt="composting" class="growthStageIcon"/> have fulffiled their life cycle, I might not agree with them anymore, or I've simply let them turn into something else.</p>
-</TextSectionWacky>
-<TextSectionWacky color="var(--primary-pink)" borderRadius="22px" border="1px solid white" flexBasis="20vw" textColour="white" alignSelf="flex-end"> 
-    
-</TextSectionWacky>
-<TextSectionWacky color="var(--primary-blue)" borderRadius="22px" border="1px solid white" flexBasis="20vw" textColour="white" alignSelf="flex-end"> 
-    <h2>Format</h2>
-</TextSectionWacky>
-<TextSectionWacky color="var(--primary-green)" borderRadius="22px" border="1px solid white" flexBasis="20vw" textColour="white" alignSelf="flex-end"> 
-    <h2>Themes & Tags</h2>
-</TextSectionWacky>
-</div>
-<div class="FeedContentWrapper">
-<BlogPost/>
-
-</div>
- </section>
-
+  <Header />
+  <h1 class="forestTitle noMargin">Woodlands</h1>
+  <section class="homeContent">
+    <div class="blurbsWrapper">
+      <Search
+        instance="search"
+        className="pagefind-ui"
+        searchboxOptions={{ placeholder: "search" }}
+      />
+      <TextSectionWacky
+        color="var(--primary-pink)"
+        borderRadius="40px"
+        border="5px dashed red"
+        textColour="white"
+      >
+        <h2 class="forestHeading noMargin">Growth Stages</h2>
+        <p class="bodyPages noMargin paraHasIcons">
+          Every post has a growth stage indicating how much it has grown. <a
+            class="noMargin moonHover inlineImgLink"
+            href={`/growthStage/seedling`}
+          >Seedlings
+            <img
+              src="/images/plant.svg"
+              alt="seedling"
+              class="growthStageIcon"
+            />
+          </a>
+          are posts that have just popped up in my mind, or that have been slowly germinating, being nurtured. <a
+            class="noMargin moonHover inlineImgLink"
+            href={`/growthStage/mature`}
+          >Mature<img
+            src="/images/tree.svg"
+            alt="mature tree"
+            class="growthStageIcon"
+          /></a>
+          
+          posts are more robust, they are part of the mycellium of these woods, they are strong trees, ecossystems in themselves; When posts are <a
+            class="noMargin moonHover inlineImgLink"
+            href={`/growthStage/blossoming`}
+          > blossoming 
+          <img
+            src="/images/cherries.svg"
+            alt="blossoming"
+            class="growthStageIcon"
+          /></a>
+          , they are becoming available for other beings/ideas; finally, posts that are <a
+            class="noMargin moonHover inlineImgLink"
+            href={`/growthStage/composting`}
+          >composting
+          <img
+            src="/images/oak leaf.svg"
+            alt="composting"
+            class="growthStageIcon"
+          /></a>
+          have fulffiled their life cycle, I might not agree with them anymore,
+          or I've simply let them turn into soil where new things will grow.
+        </p>
+      </TextSectionWacky>
+      <TextSectionWacky
+        color="var(--primary-blue)"
+        borderRadius="22px"
+        border="6px solid white"
+        textColour="var(--dark-brown)"
+        alignSelf="flex-end"
+      >
+        <h2  class="forestHeadingBlueBck noMargin">Format</h2>
+        <p class="bodyPages noMargin paraHasIcons">
+          For now, the two formats I have to categorise posts are <a
+            class="noMargin moonHover inlineImgLink"
+            href={`/format/essay`}
+          >essays
+            <img
+              src="/images/mountain.svg"
+              alt="mountain"
+              class="growthStageIcon"
+            />
+          </a> and <a
+            class="noMargin moonHover inlineImgLink"
+            href={`/format/fieldnote`}
+          >fieldnotes
+            <img
+              src="/images/rock.svg"
+              alt="rock"
+              class="growthStageIcon"
+            />
+          </a>, for long and short form, respectivelly.</p>
+      </TextSectionWacky>   
+    </div>
+    <div class="FeedContentWrapper">
+      <BlogPost />
+    </div>
+    <div class="blurbsWrapper">
+      <TextSectionWacky
+        color="var(--primary-green)"
+        borderRadius="15px"
+        border="2px solid var(--links-blue)"
+        textColour="white"
+        alignSelf="center"
+      >
+        <h2 class="forestTreebaHeading noMargin">Themes</h2>
+        <div class="tagsWrapper">
+                  {topics.map((topic) => {
+                    return (
+                      <a
+                        class="noMargin buttonPill moonHover"
+                        href={`/topics/${topic}`}
+                      >
+                        {topic}
+                      </a>
+                    );
+                  })}
+                </div>
+                <h2 class="forestTreebaHeading noMargin">& Tags</h2>
+                <div class="tagsWrapper">
+                  {tags.map((tag) => {
+                    return (
+                      <a
+                        class="noMargin buttonPill moonHover"
+                        href={`/tags/${tag}`}
+                      >
+                        {tag}
+                      </a>
+                    );
+                  })}
+                </div>
+      </TextSectionWacky>
+    </div>
+  </section>
 </BaseLayout>
-
