@@ -2,34 +2,49 @@
 //<bg-sound src="https://geocities.restorativland.org/Area51/Shadowlands/1272/alliance.mid" loop="true" baseurl="/_assets/midi/"></bg-sound>
 
 import { getCollection } from "astro:content";
-const posts = await getCollection('blog');
+const posts = await getCollection("blog");
 const publishedPosts = posts.filter((post) => !post.data.draft);
-const tags = [...new Set(publishedPosts.map((post: any) => post.data.tags).flat())];
-const growthStages = [...new Set(publishedPosts.map((post: any) => post.data.growthStage).flat())];
-const topics = [...new Set(publishedPosts.map((post: any) => post.data.topics).flat())];
-const formats = [...new Set(publishedPosts.map((post: any) => post.data.format).flat())];
+const tags = [
+  ...new Set(publishedPosts.map((post: any) => post.data.tags).flat()),
+];
+const growthStages = [
+  ...new Set(publishedPosts.map((post: any) => post.data.growthStage).flat()),
+];
+const topics = [
+  ...new Set(publishedPosts.map((post: any) => post.data.topics).flat()),
+];
+const formats = [
+  ...new Set(publishedPosts.map((post: any) => post.data.format).flat()),
+];
 const { frontmatter } = Astro.props;
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BlogPost from "../components/BlogPost.astro";
 const pageTitle = "Treeba";
 import HomepageCard from "../layouts/homepageCard.astro";
-import Footer from "../components/Footer.astro";
+const growthIcons = {
+  seedling: "/images/plant.svg",
+  mature: "/images/tree.svg",
+  blossoming: "/images/cherries.svg",
+  composting: "/images/oak leaf.svg",
+};
+const formatIcons = {
+  fieldnote: "/images/rock.svg",
+  essay: "/images/mountain.svg",
+};
 const currentLocale = Astro.currentLocale; // Get the current locale (e.g., 'en', 'es', 'fr')
 export async function getStaticPaths() {
   return ["en", "pt"].map((lang) => {
     return { params: { lang } };
   });
-};
+}
 ---
 
 <style>
-
   body {
     background-image: url("/images/treeba home bck.png");
     background-color: var(--primary-orange);
     background-size: cover;
     background-repeat: no-repeat;
-    
   }
   .resourceModalPills:hover {
     border: 1px solid var(--links-blue);
@@ -39,9 +54,8 @@ export async function getStaticPaths() {
     border-radius: 22px;
     font-size: 0.7rem;
     color: var(--stroke-green);
-}
+  }
 
- 
   .homeContent {
     display: flex;
     flex-flow: row nowrap;
@@ -49,7 +63,7 @@ export async function getStaticPaths() {
     margin: 0rem 2rem 5rem;
   }
   .cardWrapper {
-   padding: 0 4vw;
+    padding: 0 4vw;
     display: flex;
     flex-flow: column wrap;
     gap: 10px;
@@ -91,152 +105,193 @@ export async function getStaticPaths() {
     color: var(--links-blue);
   }
   @media only screen and (min-width: 768px) {
-   .cardWrapper {
-   padding: 0 2vw;
-  }
-.contentBox {
-    margin-top: 3rem;
-  }
-  .homeContent {
-    margin: 0rem 0rem 5rem;
-    gap: 3rem;
-  }
+    .cardWrapper {
+      padding: 0 2vw;
+    }
+    .contentBox {
+      margin-top: 3rem;
+    }
+    .homeContent {
+      margin: 0rem 0rem 5rem;
+      gap: 3rem;
+    }
   }
   @media only screen and (max-width: 767px) {
     .resourceTitle {
-padding: 10px;
+      padding: 10px;
     }
     .contentBar {
-    margin: 0 1.5rem;
-  }
-  .homeContent {
-    margin: 0;
-    flex-flow: column nowrap;
-    gap: 2rem;
-  }
-  .cardWrapper {
-    padding: 0 2vw;
-    margin: 1rem 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(2, auto);
-    gap: 2vh 12vw;
-    justify-items: center;
-  }
-  .FeedContentWrapper{ 
-    height: 90vh;
-    padding: 1rem;
-  }
-  
+      margin: 0 1.5rem;
+    }
+    .homeContent {
+      margin: 0;
+      flex-flow: column nowrap;
+      gap: 2rem;
+    }
+    .cardWrapper {
+      padding: 0 2vw;
+      margin: 1rem 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, auto);
+      gap: 2vh 12vw;
+      justify-items: center;
+    }
+    .FeedContentWrapper {
+      height: 90vh;
+      padding: 1rem;
+    }
   }
 </style>
 
 <BaseLayout currentLocale={currentLocale}>
   <div class="container">
     <h1 class="mainTreebaTitle">Treeba</h1>
-    <section class="homeContent"> 
+    <section class="homeContent">
       <div class="cardWrapper">
-<HomepageCard image="/images/favicon.svg" href="/lore/" name="Lore" />
+        <HomepageCard image="/images/favicon.svg" href="/lore/" name="Lore" />
         <HomepageCard
           image="/images/bee.svg"
           href="/bookshelf/"
           name="Resources"
         />
-        <HomepageCard image="/images/forest.svg" href="/forest/" name="Forest" />
+        <HomepageCard
+          image="/images/forest.svg"
+          href="/forest/"
+          name="Forest"
+        />
         <HomepageCard
           image="/images/flower.svg"
           href="/margarida/"
           name="About"
         />
-        
+
         <HomepageCard image="/images/berry.svg" href="/forage/" name="Forage" />
         <HomepageCard image="/images/map.svg" href="/preserv/" name="My Maps" />
-        
-    </div>
-    <div class="contentBar">
-<h5 class="whiteAndStroke introHome">
-       Hello world! I am Margarida Salvado, from West Iberia. Welcome to my digital woodlands, where I gather findings from inner and outer territories, finding paths for expression, spiralling in tender connections and the hopeful flow of gifts, germinating, budding, branching off or decaying, eventually composting.
-      </h5>
-      <section class="wrapBase contentBox">
-
-         <h6 class="resourceTitle noMargin">What has been tended to lately in these woods?</h6>
-      <div class="FeedContentWrapper">
-
-
-<details name="latestPosts">
-            <summary class="bodyPageLinks moonHover">
-              Latest
-            </summary>
-            <form>
-            <BlogPost/>
-            </form>
-          </details>
-<details name="themesDetails">
-            <summary class="bodyPageLinks moonHover">
-              Themes
-            </summary>
-            <form>
-                 <div class="tagsWrapper">{
-          topics.map((topic) => {
-            return (
-                <a class="noMargin buttonPill moonHover" href={`/topics/${topic}`}>{topic}</a>
-            );
-          })
-        }</div>
-                
-            </form>
-          </details>
-<details name="tagsDetails">
-            <summary class="bodyPageLinks moonHover">
-              Tags
-            </summary>
-            <form >
-               <div class="tagsWrapper">{
-          tags.map((tag) => {
-            return (
-                <a class="noMargin buttonPill moonHover" href={`/tags/${tag}`}>{tag}</a>
-            );
-          })
-        }</div>
-              
-            </form>
-          </details>
-          <details name="growthStagesDetails">
-            <summary class="bodyPageLinks moonHover">
-              Growth Stages
-            </summary>
-            <form >
-              <div class="tagsWrapper">{
-          growthStages.map((growthStage) => {
-            return (
-                <a class="noMargin buttonPill moonHover" href={`/growthStage/${growthStage}`}>{growthStage}</a>
-            );
-          })
-        }</div>
-            </form>
-          </details>
-<details name="formatsDetails">
-            <summary class="bodyPageLinks moonHover">
-              Explore by Format
-            </summary>
-            <form >
-              <div class="tagsWrapper">{
-          formats.map((format) => {
-            return (
-                <a class="noMargin buttonPill moonHover" href={`/format/${format}`}>{format}</a>
-            );
-          })
-        }</div>
-            </form>
-          </details>
-<a href="/forest/" class="moonHover gifBttn"><img src="/images/glitter-07gsflb66h5.gif" alt="forest button"/></a>
-    </div>
-      </section>
-    </div>
+      </div>
+      <div class="contentBar">
+        <h5 class="whiteAndStroke introHome">
+          Hello world! I am Margarida Salvado, from West Iberia. Welcome to my
+          digital woodlands, where I gather findings from inner and outer
+          territories, finding paths for expression, spiralling in tender
+          connections and the hopeful flow of gifts, germinating, budding,
+          branching off or decaying, eventually composting.
+        </h5>
+        <section class="wrapBase contentBox">
+          <h6 class="resourceTitle noMargin">
+            What has been tended to lately in these woods?
+          </h6>
+          <div class="FeedContentWrapper">
+            <details name="latestPosts">
+              <summary class="bodyPageLinks moonHover">Latest</summary>
+              <form>
+                <BlogPost />
+              </form>
+            </details>
+            <details name="themesDetails">
+              <summary class="bodyPageLinks moonHover">Themes</summary>
+              <form>
+                <div class="tagsWrapper">
+                  {topics.map((topic) => {
+                    return (
+                      <a
+                        class="noMargin buttonPill moonHover"
+                        href={`/topics/${topic}`}
+                      >
+                        {topic}
+                      </a>
+                    );
+                  })}
+                </div>
+              </form>
+            </details>
+            <details name="tagsDetails">
+              <summary class="bodyPageLinks moonHover">Tags</summary>
+              <form>
+                <div class="tagsWrapper">
+                  {tags.map((tag) => {
+                    return (
+                      <a
+                        class="noMargin buttonPill moonHover"
+                        href={`/tags/${tag}`}
+                      >
+                        {tag}
+                      </a>
+                    );
+                  })}
+                </div>
+              </form>
+            </details>
+            <details name="growthStagesDetails">
+              <summary class="bodyPageLinks moonHover">Growth Stages</summary>
+              <form>
+                <div class="tagsWrapper">
+                  {growthStages.map((growthStage) => {
+                    let growthIconSRC = "seedling";
+                    if (growthStage === "seedling") {
+                      growthIconSRC = "seedling";
+                    } else if (growthStage === "mature") {
+                      growthIconSRC = "mature";
+                    } else if (growthStage === "blossoming") {
+                      growthIconSRC = "blossoming";
+                    } else if (growthStage === "composting") {
+                      growthIconSRC = "composting";
+                    }
+                    return (
+                      <a
+                        class="noMargin buttonPill moonHover growthLevelA"
+                        href={`/growthStage/${growthStage}`}
+                      >
+                        <img
+                          class="growthStageIcon"
+                          alt={growthIconSRC}
+                          src={growthIcons[growthIconSRC]}
+                        />
+                        <span>{growthStage}</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </form>
+            </details>
+            <details name="formatsDetails">
+              <summary class="bodyPageLinks moonHover">
+                Explore by Format
+              </summary>
+              <form>
+                <div class="tagsWrapper">
+                  {formats.map((format) => {
+                    let formatSRC;
+                    if (format === "fieldnote") {
+                      formatSRC = "fieldnote";
+                    } else {
+                      formatSRC = "essay";
+                    } 
+                    return (
+                       <a
+                        class="noMargin buttonPill moonHover growthLevelA"
+                        href={`/format/${format}`}
+                      >
+                        <img
+                          class="growthStageIcon"
+                          alt={formatSRC}
+                          src={formatIcons[formatSRC]}
+                        />
+                        <span>
+                        {format}</span>
+                      </a>
+                      
+                    );
+                  })}
+                </div>
+              </form>
+            </details>
+            <a href="/forest/" class="moonHover gifBttn">
+              <img src="/images/glitter-07gsflb66h5.gif" alt="forest button" />
+            </a>
+          </div>
+        </section>
+      </div>
     </section>
-    
   </div>
-
 </BaseLayout>
-
-

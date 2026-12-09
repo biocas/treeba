@@ -506,6 +506,11 @@ a:hover {
     border-bottom: 3px solid var(--primary-orange);
   }
     
+  .growthLevelA {
+    display: flex; 
+    gap: 5px;
+    align-items: center;
+  }
 /* Navigation */
 .nav-links {
   display: flex;
