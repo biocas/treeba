@@ -65,6 +65,7 @@ export async function getStaticPaths() {
     height: 100vh;
     width: 60vw;
     padding: 1rem;
+    border-radius: 100px;
   }
   .growthStageIcon {
     margin-left: 5px;
@@ -119,6 +120,23 @@ export async function getStaticPaths() {
     border-radius: 11px;
     color: var(--stroke-green);
   }
+@media only screen and (max-width: 767px) {
+  .homeContent {
+    gap: 1rem;
+    margin: 1rem;
+    flex-flow: column wrap;
+  }
+  .blurbsWrapper, .FeedContentWrapper {
+    width: 100%;
+  }
+   .FeedContentWrapper {
+    padding: 2rem;
+  }
+  .forestTitle {
+    padding-top: 3rem;
+    -webkit-text-stroke-width: 0;
+  }
+}
 </style>
 <BaseLayout currentLocale={currentLocale}>
   <Header />
