@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import preact from "@astrojs/preact";
 import { unified } from "@astrojs/markdown-remark";
-
+import pagefind from "astro-pagefind";
 
 export default defineConfig({
   markdown: {
@@ -20,5 +20,5 @@ export default defineConfig({
   },
 
   site: "https://treeba.eu/",
-  integrations: [mdx(), preact()]
+  integrations: [mdx(), preact(), pagefind()]
 });
