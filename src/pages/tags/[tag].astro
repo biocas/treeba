@@ -1,4 +1,6 @@
 ---
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
 import { getCollection } from "astro:content";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BlogPost from '../../components/BlogPost.astro';
@@ -18,9 +20,30 @@ const allPosts = await getCollection("blog");
 const { tag } = Astro.params;
 const { posts } = Astro.props;
 ---
+<style>
+  body {
+    background-size: cover;
+    background-repeat: no-repeat;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .containerScrollonScreen {
+    background-image: url("/images/forestbck.png");
+    background-color: var(--primary-green);
+    flex-direction: column;
+  }
+</style>
 <BaseLayout pageTitle={tag}>
-  <p>Posts tagged with {tag}</p>
-  <ul>
+  <div class="containerScrollonScreen">
+    <Header />
+    <div class="postContent">
+  <p class="filterPageTitle">Posts tagged with <span class="filterPageHighlight">{tag}</span></p>
+  <div>
     {posts.map((post: any) => <BlogPost url={`../posts/${post.id}/`} title={post.data.title}/>)}
-  </ul>
+  </div>
+    </div>
+<Footer/>
+  </div>
+  
 </BaseLayout>
