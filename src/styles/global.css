@@ -429,6 +429,10 @@ a:hover {
      font-family: var(--whimsy-font);
   color: var(--dark-brown);
   font-weight: bold;
+  height: 22vh;
+  overflow-y: scroll;
+  scrollbar-color:var(--primary-orange) var(--dark-brown);
+  scrollbar-width: thin;
 }
 .notebookTitle {
   font-size: 1.2rem;

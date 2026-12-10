@@ -12,3 +12,4 @@ tags: ["blogging", "learning in public", "resting"]
 description: "But I do feel like a nap now."
 ---
 [ ](https://fossilfibers.wordpress.com/2023/01/24/percentage-based-scour-method-by-fossil-fibers-and-longdrawjames/)
+https://www.textileasart.com/
