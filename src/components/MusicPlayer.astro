@@ -1,0 +1,54 @@
+---
+
+---
+<style>
+#musicPlayerBttn {
+     filter: drop-shadow(0 0 1rem var(--primary-blue));
+     width: 15vw;
+}
+#musicPlayerBttn:hover {
+ filter: drop-shadow(0 0 1rem var(--primary-pink)) hue-rotate(90deg);
+transform: rotate(-20deg);
+}
+</style>
+<div class="musicplayerWrapper">
+     <audio id="myMusic" src="/music/396315__dobroide__20170618_citygardenrobin.wav"></audio>
+<img src="/images/musicplayer.png" alt="music player button" id="musicPlayerBttn" class="moonHover"/>
+
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    let playPauseBttn = document.querySelector("#musicPlayerBttn");
+    let isPlaying = false;
+let music = document.querySelector("#myMusic");
+const playAudio = () => {
+  isPlaying = true;
+  music.play();
+};
+
+const pauseAudio = () => {
+  isPlaying = false;
+  music.pause();
+};
+
+playPauseBttn.addEventListener("click", () => {
+  const playIcon = playPauseBttn.querySelector("#playBttn");
+  const pauseIcon = playPauseBttn.querySelector("#pauseBttn");
+  if (isPlaying) {
+    pauseAudio();
+ //   playIcon.style.display = "inline";
+ //   pauseIcon.style.display = "none";
+  } else {
+    playAudio();
+ //   playIcon.style.display = "none";
+ //   pauseIcon.style.display = "inline";
+  }
+});
+/* Add the following code and uncomment the display rules to add a play and pause button
+<button class="play-pause-btn">
+      <img class="mediaBttn" id="playBttn" src="/images/at-icons_play.svg"/>
+      <img class="mediaBttn" id="pauseBttn" src="/images/carbon_pause-filled.svg"/>
+    </button>
+*/
+});
+</script>

@@ -47,6 +47,17 @@ body {
 
   /* Border radius */
   --border-radius-base: 25px;
+  /*Tooltip variables */
+    --body-min-size: 300px;
+
+  --profile-pic-size: 30px;
+
+  --tooltip-vertical-spacing: 10px;
+
+  --tooltip-triangle-size: 0.4rem;
+
+  --y-overflow: 1rem;
+  --x-overflow: 1rem;
 }
 
 .noMargin {

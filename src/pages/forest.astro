@@ -1,6 +1,7 @@
 ---
 import Search from "astro-pagefind/components/Search.astro";
 // search functionality https://dteather.com/blogs/astro-search-bar/
+import MusicPlayer from "../components/MusicPlayer.astro";
 import { getCollection } from "astro:content";
 const posts = await getCollection("blog");
 const publishedPosts = posts.filter((post) => !post.data.draft);
@@ -52,6 +53,7 @@ export async function getStaticPaths() {
   .blurbsWrapper {
     display: flex;
     flex-flow: column nowrap;
+    align-items: center;
     gap: 1rem;
     width: 25vw;
   }
@@ -231,6 +233,7 @@ export async function getStaticPaths() {
       <BlogPost />
     </div>
     <div class="blurbsWrapper">
+      <MusicPlayer/>
       <TextSectionWacky
         color="var(--primary-green)"
         borderRadius="15px"
