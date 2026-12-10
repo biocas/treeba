@@ -10,8 +10,10 @@ const growthIcons = {
   composting: '/images/oak leaf.svg',
 }
 const months = ["January", "February", "March", "April", "May", "June", "July","August","September","October","November","December"];
-
-
+const formatIcons = {
+  fieldnote: "/images/rock.svg",
+  essay: "/images/mountain.svg",
+};
 export async function getStaticPaths() {
 const allPosts = await getCollection("blog");
     const uniqueTags = [...new Set(allPosts.map((post: any) => post.data.tags).flat())];
@@ -65,7 +67,9 @@ const { posts } = Astro.props;
       <div class="postmeta moonHover">
         {post.data.description && <p class="bodyPages noMargin">{post.data.description}</p>}
         
-        {(post.data.format ||post.data.growthStage || post.data.startDate) && <div class="linkDeets bodyPages"><p>{post.data.format.toUpperCase()}</p>
+        {(post.data.format ||post.data.growthStage || post.data.startDate) && <div class="linkDeets bodyPages">
+         {post.data.format === "essay" && <img class="growthStageIcon" alt="essay" src={formatIcons.essay}/> }
+{post.data.format === "fieldnote" && <img class="growthStageIcon" alt="fieldnote" src={formatIcons.fieldnote}/> }
           {post.data.growthStage === "seedling" && <img class="growthStageIcon" alt="seedling" src={growthIcons.seedling}/> }
         {post.data.growthStage === "mature" && <img class="growthStageIcon" alt="mature" src={growthIcons.mature}/> }
         {post.data.growthStage === "blossoming" && <img class="growthStageIcon" alt="blossoming" src={growthIcons.blossoming}/> }

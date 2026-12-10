@@ -262,6 +262,10 @@ a:hover {
   .growthStageIcon:hover {
     transform: rotate(-10deg);
   }
+
+  .blinkie {
+    width: 100%;
+  }
 /* Wrappers */
 .homeContent {
     display: flex;
@@ -413,7 +417,35 @@ a:hover {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 2rem 4rem;
 }
-
+/* Notebook Block styles */
+.notebookWrapper {
+    width: 100%;
+    padding: 0.1rem 2rem 0.6rem;
+  background-image: url('/images/notebook.jpg');
+  filter: sepia(80%);
+  background-color: var(--background-cream);
+    background-size: cover;
+    background-repeat: no-repeat;
+     font-family: var(--whimsy-font);
+  color: var(--dark-brown);
+  font-weight: bold;
+}
+.notebookTitle {
+  font-size: 1.2rem;
+    margin: 1.5rem 0 1rem;
+}
+.notebookList {
+  margin: 0;
+  padding: 0;
+  list-style-type: circle;
+}
+.notebookList li {
+  font-size: 1rem;
+}
+.notebookList li:hover, .notebookTitle:hover {
+    text-decoration: var(--primary-orange) wavy underline;
+    text-decoration-thickness: 2px;
+}
 /* Map styles */
 .popupImage {
   max-width: 100%;

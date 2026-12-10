@@ -30,6 +30,7 @@ export async function getStaticPaths() {
   });
 }
 ---
+
 <style>
   body {
     background-image: url("/images/forestbckroll.png");
@@ -76,7 +77,8 @@ export async function getStaticPaths() {
   .paraHasIcons {
     line-height: 1.8rem;
   }
-  .forestHeading, .forestHeadingBlueBck {
+  .forestHeading,
+  .forestHeadingBlueBck {
     font-family: var(--title-font);
     font-size: 2rem;
     text-decoration: var(--primary-blue) wavy underline;
@@ -89,7 +91,7 @@ export async function getStaticPaths() {
     color: var(--dark-brown);
   }
   .forestHeadingBlueBck {
- text-decoration: var(--primary-yellow) wavy underline;
+    text-decoration: var(--primary-yellow) wavy underline;
     color: var(--dark-brown);
   }
   .forestHeading:hover {
@@ -109,36 +111,37 @@ export async function getStaticPaths() {
     margin-bottom: 10px;
     color: var(--primary-orange);
   }
-  .bodyPages a{
- color: inherit;
+  .bodyPages a {
+    color: inherit;
   }
-   .bodyPages a:hover {
- color: var(--links-blue);
+  .bodyPages a:hover {
+    color: var(--links-blue);
   }
-  .buttonPill  {
+  .buttonPill {
     font-size: 0.6rem;
     padding: 5px;
     border: 2px solid var(--stroke-green);
     border-radius: 11px;
     color: var(--stroke-green);
   }
-@media only screen and (max-width: 767px) {
-  .homeContent {
-    gap: 1rem;
-    margin: 1rem;
-    flex-flow: column wrap;
+  @media only screen and (max-width: 767px) {
+    .homeContent {
+      gap: 1rem;
+      margin: 1rem;
+      flex-flow: column wrap;
+    }
+    .blurbsWrapper,
+    .FeedContentWrapper {
+      width: 100%;
+    }
+    .FeedContentWrapper {
+      padding: 2rem;
+    }
+    .forestTitle {
+      padding-top: 3rem;
+      -webkit-text-stroke-width: 0;
+    }
   }
-  .blurbsWrapper, .FeedContentWrapper {
-    width: 100%;
-  }
-   .FeedContentWrapper {
-    padding: 2rem;
-  }
-  .forestTitle {
-    padding-top: 3rem;
-    -webkit-text-stroke-width: 0;
-  }
-}
 </style>
 <BaseLayout currentLocale={currentLocale}>
   <Header />
@@ -158,43 +161,58 @@ export async function getStaticPaths() {
       >
         <h2 class="forestHeading noMargin">Growth Stages</h2>
         <p class="bodyPages noMargin paraHasIcons">
-          Every post has a growth stage indicating how much it has grown. <a
+          Every post has a growth stage indicating how much it has grown.{" "}
+          <a
             class="noMargin moonHover inlineImgLink"
             href={`/growthStage/seedling`}
-          >Seedlings
+          >
+            Seedlings
             <img
               src="/images/plant.svg"
               alt="seedling"
               class="growthStageIcon"
             />
           </a>
-          are posts that have just popped up in my mind, or that have been slowly germinating, being nurtured. <a
+          are posts that have just popped up in my mind, or that have been
+          slowly germinating, being nurtured.{" "}
+          <a
             class="noMargin moonHover inlineImgLink"
             href={`/growthStage/mature`}
-          >Mature<img
-            src="/images/tree.svg"
-            alt="mature tree"
-            class="growthStageIcon"
-          /></a>
-          
-          posts are more robust, they are part of the mycellium of these woods, they are strong trees, ecossystems in themselves; When posts are <a
+          >
+            Mature
+            <img
+              src="/images/tree.svg"
+              alt="mature tree"
+              class="growthStageIcon"
+            />
+          </a>
+          posts are more robust, they are part of the mycellium of these woods,
+          they are strong trees, ecossystems in themselves; When posts are{" "}
+          <a
             class="noMargin moonHover inlineImgLink"
             href={`/growthStage/blossoming`}
-          > blossoming 
-          <img
-            src="/images/cherries.svg"
-            alt="blossoming"
-            class="growthStageIcon"
-          /></a>
-          , they are becoming available for other beings/ideas; finally, posts that are <a
+          >
+            {" "}
+            blossoming
+            <img
+              src="/images/cherries.svg"
+              alt="blossoming"
+              class="growthStageIcon"
+            />
+          </a>
+          , they are becoming available for other beings/ideas; finally, posts
+          that are{" "}
+          <a
             class="noMargin moonHover inlineImgLink"
             href={`/growthStage/composting`}
-          >composting
-          <img
-            src="/images/oak leaf.svg"
-            alt="composting"
-            class="growthStageIcon"
-          /></a>
+          >
+            composting
+            <img
+              src="/images/oak leaf.svg"
+              alt="composting"
+              class="growthStageIcon"
+            />
+          </a>
           have fulffiled their life cycle, I might not agree with them anymore,
           or I've simply let them turn into soil where new things will grow.
         </p>
@@ -206,34 +224,34 @@ export async function getStaticPaths() {
         textColour="var(--dark-brown)"
         alignSelf="flex-end"
       >
-        <h2  class="forestHeadingBlueBck noMargin">Format</h2>
+        <h2 class="forestHeadingBlueBck noMargin">Format</h2>
         <p class="bodyPages noMargin paraHasIcons">
-          For now, the two formats I have to categorise posts are <a
-            class="noMargin moonHover inlineImgLink"
-            href={`/format/essay`}
-          >essays
+          For now, the two formats I have to categorise posts are{" "}
+          <a class="noMargin moonHover inlineImgLink" href={`/format/essay`}>
+            essays
             <img
               src="/images/mountain.svg"
               alt="mountain"
               class="growthStageIcon"
             />
-          </a> and <a
+          </a>{" "}
+          and{" "}
+          <a
             class="noMargin moonHover inlineImgLink"
             href={`/format/fieldnote`}
-          >fieldnotes
-            <img
-              src="/images/rock.svg"
-              alt="rock"
-              class="growthStageIcon"
-            />
-          </a>, for long and short form, respectivelly.</p>
-      </TextSectionWacky>   
+          >
+            fieldnotes
+            <img src="/images/rock.svg" alt="rock" class="growthStageIcon" />
+          </a>
+          , for long and short form, respectivelly.
+        </p>
+      </TextSectionWacky>
     </div>
     <div class="FeedContentWrapper">
       <BlogPost />
     </div>
     <div class="blurbsWrapper">
-      <MusicPlayer/>
+      <MusicPlayer />
       <TextSectionWacky
         color="var(--primary-green)"
         borderRadius="15px"
@@ -243,31 +261,41 @@ export async function getStaticPaths() {
       >
         <h2 class="forestTreebaHeading noMargin">Themes</h2>
         <div class="tagsWrapper">
-                  {topics.map((topic) => {
-                    return (
-                      <a
-                        class="noMargin buttonPill moonHover"
-                        href={`/topics/${topic}`}
-                      >
-                        {topic}
-                      </a>
-                    );
-                  })}
-                </div>
-                <h2 class="forestTreebaHeading noMargin">& Tags</h2>
-                <div class="tagsWrapper">
-                  {tags.map((tag) => {
-                    return (
-                      <a
-                        class="noMargin buttonPill moonHover"
-                        href={`/tags/${tag}`}
-                      >
-                        {tag}
-                      </a>
-                    );
-                  })}
-                </div>
+          {topics.map((topic) => {
+            return (
+              <a
+                class="noMargin buttonPill moonHover"
+                href={`/topics/${topic}`}
+              >
+                {topic}
+              </a>
+            );
+          })}
+        </div>
+        <h2 class="forestTreebaHeading noMargin">& Tags</h2>
+        <div class="tagsWrapper">
+          {tags.map((tag) => {
+            return (
+              <a class="noMargin buttonPill moonHover" href={`/tags/${tag}`}>
+                {tag}
+              </a>
+            );
+          })}
+        </div>
       </TextSectionWacky>
+      <section class="notebookWrapper">
+        <h4 class="notebookTitle">To do in the woods</h4>
+        <ul class="notebookList">
+          <li>RSS feed</li>
+          <li>Shrines</li>
+          <li>Credits page</li>
+          <li>Bidrectional links</li>
+          <li>robots.txt file to stop AI scrappers</li>
+        </ul>
+      </section>
+      
+      <a class="moonHover" href="/lore/"><img src="/images/blinkiesCafe-kX.gif" alt="this looks better on desktop" class="blinkie"></a>
+  <a class="moonHover" href="/credits/"><img src="/images/blinkiesCafe-W6.gif" alt="all credits here button" class="blinkie"></a>
     </div>
   </section>
 </BaseLayout>
