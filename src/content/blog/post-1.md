@@ -48,3 +48,5 @@ https://neal.fun/size-of-life/
 https://diygarden.nekoweb.org/garden 
 https://snailsongs.neocities.org/projects/sourdough 
 https://pixelsafari.neocities.org/misc/
+
+when the internet was born it was open source, plastic and experimental, helpful and hopeful. 

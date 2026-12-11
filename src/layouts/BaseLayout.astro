@@ -13,6 +13,12 @@ const currentLocale = Astro.props.currentLocale;
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
+		<link
+  rel="alternate"
+  type="application/rss+xml"
+  title="Treeba"
+  href={new URL("rss.xml", Astro.site)}
+/>
 		<title>{pageTitle}</title>
 	</head>
 	<body>
