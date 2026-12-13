@@ -6,18 +6,37 @@
      filter: drop-shadow(0 0 1rem var(--primary-blue));
      width: 15vw;
 }
+
 #musicPlayerBttn:hover {
  filter: drop-shadow(0 0 1rem var(--primary-pink)) hue-rotate(90deg);
 transform: rotate(-20deg);
 }
+.musicplayerWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#displayOnHover {
+  position: absolute;
+  z-index: 10;
+  font-family: var(--title-font);
+    font-size: 1rem;
+    color: var(--links-blue);
+    text-shadow: 0 0 5px var(--primary-blue), 0 0 10px var(--primary-blue), 0 0 20px var(--primary-blue), 0 0 40px var(--primary-blue), 0 0 80px var(--primary-blue);
+}
+.hide {
+  display: none;
+}
+
 </style>
 <div class="musicplayerWrapper">
-     <audio id="myMusic" src="/music/396315__dobroide__20170618_citygardenrobin.wav"></audio>
+     <audio  id="myMusic" src="/music/396315__dobroide__20170618_citygardenrobin.wav"></audio>
 <img src="/images/musicplayer.png" alt="music player button" id="musicPlayerBttn" class="moonHover"/>
-
+<span id="displayOnHover" class="hide moonHover">Play me!</span>
 </div>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+      let showOnHover = document.querySelector("#displayOnHover");
     let playPauseBttn = document.querySelector("#musicPlayerBttn");
     let isPlaying = false;
 let music = document.querySelector("#myMusic");
@@ -43,6 +62,12 @@ playPauseBttn.addEventListener("click", () => {
  //   playIcon.style.display = "none";
  //   pauseIcon.style.display = "inline";
   }
+});
+playPauseBttn.addEventListener("mouseover", () => {
+ showOnHover.classList.remove('hide'); 
+});
+playPauseBttn.addEventListener("mouseout", () => {
+ showOnHover.classList.add('hide'); 
 });
 /* Add the following code and uncomment the display rules to add a play and pause button
 <button class="play-pause-btn">

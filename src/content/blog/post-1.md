@@ -50,3 +50,5 @@ https://snailsongs.neocities.org/projects/sourdough
 https://pixelsafari.neocities.org/misc/
 
 when the internet was born it was open source, plastic and experimental, helpful and hopeful. 
+
+https://codepen.io/qeo/pen/WNXYNOy - i like this effect to use somewhere
