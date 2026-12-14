@@ -16,23 +16,12 @@ transform: rotate(-20deg);
     justify-content: center;
     align-items: center;
 }
-#displayOnHover {
-  position: absolute;
-  z-index: 10;
-  font-family: var(--title-font);
-    font-size: 1rem;
-    color: var(--links-blue);
-    text-shadow: 0 0 5px var(--primary-blue), 0 0 10px var(--primary-blue), 0 0 20px var(--primary-blue), 0 0 40px var(--primary-blue), 0 0 80px var(--primary-blue);
-}
-.hide {
-  display: none;
-}
 
 </style>
 <div class="musicplayerWrapper">
      <audio  id="myMusic" src="/music/396315__dobroide__20170618_citygardenrobin.wav"></audio>
 <img src="/images/musicplayer.png" alt="music player button" id="musicPlayerBttn" class="moonHover"/>
-<span id="displayOnHover" class="hide moonHover">Play me!</span>
+<span id="displayOnHover" class="hide moonHover displayOnHover">Play me!</span>
 </div>
 <script>
     document.addEventListener('DOMContentLoaded', () => {

@@ -3,13 +3,28 @@
 ---
 
 <header>
-    <nav>
-      <a class="moonHover" href="https://treeba.eu/"><img src="/images/favicon.svg" alt="treeba logo to homepage"/></a>  
-      <a class="moonHover" href="/forest"><img src="/images/forest.svg" alt="forest icon"/></a> 
-      <a class="moonHover" href="/forage"><img src="/images/berry.svg" alt="forage berry icon"/></a> 
+    <nav class="headerMenu">
+      <a id="homeHeaderBttn" class="moonHover" href="https://treeba.eu/"><img src="/images/favicon.svg" alt="treeba logo to homepage"/><span class="hide displayOnHover"  id="treebaHeaderTitle">Treeba</span></a>
+      <a id="woodlandsHeaderBttn" class="moonHover" href="/forest"><img src="/images/forest.svg" alt="forest icon"/><span class="hide displayOnHover"  id="forestHeaderTitle">Woodlands</span></a> 
+      <a id="forageHeaderBttn" class="moonHover" href="/forage"><img src="/images/berry.svg" alt="forage berry icon"/><span class="hide displayOnHover"  id="forageHeaderTitle">Forage</span></a> 
     </nav>
 </header>
 <style>
+    .headerMenu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  flex-flow: row wrap;
+        width: 3vw;
+}
+#displayOnHover {
+  position: absolute;
+  z-index: 10;
+  font-family: var(--title-font);
+    font-size: 1rem;
+    color: var(--links-blue);
+    text-shadow: 0 0 5px var(--primary-blue), 0 0 10px var(--primary-blue), 0 0 20px var(--primary-blue), 0 0 40px var(--primary-blue), 0 0 80px var(--primary-blue);
+}
     header {
         margin: 5px;
         z-index: 111;
@@ -29,10 +44,40 @@
     img {
         width: 10vw;
     } 
-    nav  {
+     .headerMenu  {
     display: flex;
-    flex-direction: row;
-    gap: 1rem;
+        flex-flow: row nowrap;
+        width: 35vw;
+
 }
     }
 </style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+let homeBtt = document.querySelector("#homeHeaderBttn");
+let forestBtt = document.querySelector("#woodlandsHeaderBttn");
+let forageBtt = document.querySelector("#forageHeaderBttn");
+
+let homeTitle = document.querySelector("#treebaHeaderTitle");
+let forestTitle = document.querySelector("#forestHeaderTitle");
+let forageTitle = document.querySelector("#forageHeaderTitle");
+homeBtt.addEventListener("mouseover", () => {
+ homeTitle.classList.remove('hide'); 
+});
+homeBtt.addEventListener("mouseout", () => {
+ homeTitle.classList.add('hide'); 
+});
+forestBtt.addEventListener("mouseover", () => {
+ forestTitle.classList.remove('hide'); 
+});
+forestBtt.addEventListener("mouseout", () => {
+ forestTitle.classList.add('hide'); 
+});
+forageBtt.addEventListener("mouseover", () => {
+ forageTitle.classList.remove('hide'); 
+});
+forageBtt.addEventListener("mouseout", () => {
+ forageTitle.classList.add('hide'); 
+});
+});
+</script>

@@ -17,6 +17,18 @@ body {
   cursor: url("/images/mooncursor.png") 2 2, pointer;
 }
 
+.hide {
+  display: none;
+}
+  /* display text on hover styles */
+.displayOnHover {
+  position: absolute;
+  z-index: 10;
+  font-family: var(--title-font);
+    font-size: 1rem;
+    color: var(--links-blue);
+    text-shadow: 0 0 5px var(--primary-blue), 0 0 10px var(--primary-blue), 0 0 20px var(--primary-blue), 0 0 40px var(--primary-blue), 0 0 80px var(--primary-blue);
+}
 :root {
   /* Colours */
   --primary-orange: #F46803;
